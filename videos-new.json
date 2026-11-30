@@ -1,6 +1,66 @@
 {
- "updated": "2026-11-29 10:39",
+ "updated": "2026-11-30 10:58",
  "videos": [
+  {
+   "id": "E-0R7OybK_U",
+   "title": "健身拳擊3 每日訓練 11/29（Hiro 教練）",
+   "orig": "【フィットボクシング3/ヒロ(CV.石田彰)】2026年11月29日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-11-29",
+   "added": "2026-11-30"
+  },
+  {
+   "id": "TdBaMyl_JZM",
+   "title": "健身拳擊×初音未來 伸展 11/29",
+   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年11月29日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "stretch",
+   "int": "light",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-11-29",
+   "added": "2026-11-30"
+  },
+  {
+   "id": "EDVrnanKwBM",
+   "title": "健身拳擊×初音未來〈カゲロウデイズ〉第 894 天",
+   "orig": "【フィットボクシング feat. 初音ミク/カゲロウデイズ/♪じん feat. 初音ミク】894日目のミクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-11-29",
+   "added": "2026-11-30"
+  },
+  {
+   "id": "E-MdyaUK-7E",
+   "title": "健身拳擊3 每日訓練 第 1183 天（Bernardo 教練）",
+   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,183日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-11-29",
+   "added": "2026-11-30"
+  },
+  {
+   "id": "dZ_g3vMKTDo",
+   "title": "24 Days of Boxing Ready | Holiday Fitness Challenge",
+   "orig": "24 Days of Boxing Ready | Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-11-29",
+   "added": "2026-11-30"
+  },
   {
    "id": "G0_YbMPDX8w",
    "title": "健身拳擊3 每日訓練 11/28（Hiro 教練）",
@@ -60,54 +120,6 @@
    "channel": "HOHAHIHO AKITAR",
    "published": "2026-11-28",
    "added": "2026-11-29"
-  },
-  {
-   "id": "FdFunRd4gPo",
-   "title": "健身拳擊×初音未來 伸展 11/27",
-   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年11月27日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "stretch",
-   "int": "light",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-11-27",
-   "added": "2026-11-28"
-  },
-  {
-   "id": "QBLYbY9ctC8",
-   "title": "健身拳擊3 每日訓練 11/27（Hiro 教練）",
-   "orig": "【フィットボクシング3/ヒロ(CV.石田彰)】2026年11月27日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-11-27",
-   "added": "2026-11-28"
-  },
-  {
-   "id": "fGmS3TJ0BnA",
-   "title": "健身拳擊×初音未來〈アンテナ39〉第 892 天",
-   "orig": "【フィットボクシング feat. 初音ミク/アンテナ39/♪柊マグネタイト feat. 初音ミク】892日目のミクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-11-27",
-   "added": "2026-11-28"
-  },
-  {
-   "id": "p8fl1akuwnA",
-   "title": "健身拳擊3 每日訓練 第 1181 天（Bernardo 教練）",
-   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,181日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-11-27",
-   "added": "2026-11-28"
   },
   {
    "id": "efxujlnyAIk",
@@ -563,18 +575,6 @@
    "src": "coach",
    "channel": "Boxing Ready",
    "published": "2026-08-28",
-   "added": "2026-11-12"
-  },
-  {
-   "id": "tgKcre8CLPQ",
-   "title": "30-Minute Cardio Boxing HIIT Workout | Full Body No Equipmen",
-   "orig": "30-Minute Cardio Boxing HIIT Workout | Full Body No Equipment",
-   "type": "daily",
-   "int": "hard",
-   "min": 30,
-   "src": "coach",
-   "channel": "Boxing Ready",
-   "published": "2026-08-21",
    "added": "2026-11-12"
   }
  ]
