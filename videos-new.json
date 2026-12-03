@@ -1,6 +1,78 @@
 {
- "updated": "2026-12-03 01:04",
+ "updated": "2026-12-04 05:13",
  "videos": [
+  {
+   "id": "ZXN0SlnpMZ4",
+   "title": "健身拳擊×初音未來 伸展 12/3",
+   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月03日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "stretch",
+   "int": "light",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-03",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "hhyNeexcthE",
+   "title": "健身拳擊3 每日訓練 12/3（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月03日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-03",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "6sIcLho3cEQ",
+   "title": "健身拳擊×初音未來〈ストレッチ feat. 鏡音レン〉第 898 天",
+   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ feat. 鏡音レン】898日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "light",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-03",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "M1mtfjK2Ex0",
+   "title": "健身拳擊3 每日訓練 第 1187 天（Bernardo 教練）",
+   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,187日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-03",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "Nl26jcjFz-I",
+   "title": "健身拳擊3 每日遊玩 第 238 回",
+   "orig": "「ﾌｨｯﾄﾎﾞｸｼﾝｸﾞ3 -Your ﾊﾟｰｿﾅﾙﾄﾚｰﾅｰ-」をﾌﾟﾚｲします！第238回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플레이합니다! 제238회",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "HOHAHIHO AKITAR",
+   "published": "2026-12-03",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "FDGCICmi-ic",
+   "title": "24-Min Full Body Dumbbell Boxing Workout | Day 3 - Holiday F",
+   "orig": "24-Min Full Body Dumbbell Boxing Workout  | Day 3 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "normal",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-03",
+   "added": "2026-12-04"
+  },
   {
    "id": "7Y4tDc4Lx7U",
    "title": "健身拳擊×初音未來〈インタビュア〉12/2",
@@ -71,54 +143,6 @@
    "src": "coach",
    "channel": "Boxing Ready",
    "published": "2026-12-02",
-   "added": "2026-12-03"
-  },
-  {
-   "id": "3Xm7Cp1yLJU",
-   "title": "健身拳擊×初音未來〈インタビュア〉第 896 天",
-   "orig": "【フィットボクシング feat. 初音ミク/インタビュア/♪クワガタP feat. 巡音ルカ】896日目のミクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-01",
-   "added": "2026-12-01"
-  },
-  {
-   "id": "Ac26djyT3VQ",
-   "title": "健身拳擊3 每日訓練 第 1185 天（Bernardo 教練）",
-   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,185日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-01",
-   "added": "2026-12-01"
-  },
-  {
-   "id": "H5m513vB_Dk",
-   "title": "健身拳擊3 每日訓練 12/1（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月01日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-01",
-   "added": "2026-12-03"
-  },
-  {
-   "id": "MJESP96OGa0",
-   "title": "健身拳擊×初音未來 伸展 12/1",
-   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月01日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "stretch",
-   "int": "light",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-01",
    "added": "2026-12-03"
   },
   {
@@ -326,18 +350,6 @@
    "added": "2026-11-12"
   },
   {
-   "id": "h9NRbmyBdzA",
-   "title": "健身拳擊3 每日遊玩 第 230 回",
-   "orig": "「ﾌｨｯﾄﾎﾞｸｼﾝｸﾞ3 -Your ﾊﾟｰｿﾅﾙﾄﾚｰﾅｰ-」をﾌﾟﾚｲします！第230回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "HOHAHIHO AKITAR",
-   "published": "2026-11-08",
-   "added": "2026-11-12"
-  },
-  {
    "id": "8i6eK_JO53A",
    "title": "40-Min COMPLETE Upper Body Boxing Workout | Dumbbells + Boxi",
    "orig": "40-Min COMPLETE Upper Body Boxing Workout | Dumbbells + Boxing Combos",
@@ -539,18 +551,6 @@
    "src": "coach",
    "channel": "Hu Boxing 古月拳館",
    "published": "2026-10-04",
-   "added": "2026-11-12"
-  },
-  {
-   "id": "gxBI-myScd0",
-   "title": "40-Min BOXING Workout | Full Body STRENGTH | Dumbbells + No ",
-   "orig": "40-Min BOXING Workout | Full Body STRENGTH | Dumbbells + No Repeats",
-   "type": "daily",
-   "int": "normal",
-   "min": 40,
-   "src": "coach",
-   "channel": "Boxing Ready",
-   "published": "2026-10-02",
    "added": "2026-11-12"
   },
   {
