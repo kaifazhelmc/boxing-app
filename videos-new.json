@@ -1,6 +1,42 @@
 {
- "updated": "2026-12-04 05:13",
+ "updated": "2026-12-04 18:50",
  "videos": [
+  {
+   "id": "NYLkw7bOB6k",
+   "title": "健身拳擊×初音未來〈ストレッチ feat. 鏡音レン〉第 899 天",
+   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ feat. 鏡音レン】899日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "light",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-04",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "6a4xNuCBoOE",
+   "title": "健身拳擊3 每日訓練 第 1188 天（Bernardo 教練）",
+   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,188日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-04",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "G76HJ7HSXkk",
+   "title": "24-Min FULL BODY Calisthenics & Shadow Boxing Workout | Day ",
+   "orig": "24-Min FULL BODY Calisthenics & Shadow Boxing Workout | Day 4 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "normal",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-04",
+   "added": "2026-12-04"
+  },
   {
    "id": "ZXN0SlnpMZ4",
    "title": "健身拳擊×初音未來 伸展 12/3",
@@ -89,30 +125,6 @@
    "id": "Des35wP-Y_8",
    "title": "健身拳擊3 每日訓練 12/2（クロガネ 教練）",
    "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月02日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-02",
-   "added": "2026-12-03"
-  },
-  {
-   "id": "CvXQepZNaVQ",
-   "title": "健身拳擊×初音未來〈みくみくにしてあげる♪【してやんよ〉第 897 天",
-   "orig": "【フィットボクシング feat. 初音ミク/みくみくにしてあげる♪【してやんよ】/♪ika feat. 初音ミク】897日目のミクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-02",
-   "added": "2026-12-03"
-  },
-  {
-   "id": "ATDdfTwJZ0E",
-   "title": "健身拳擊3 每日訓練 第 1186 天（Bernardo 教練）",
-   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,186日目のエクササイズ【 @tnkknkk_ch 】",
    "type": "daily",
    "int": "normal",
    "min": null,
@@ -252,18 +264,6 @@
    "channel": "HOHAHIHO AKITAR",
    "published": "2026-11-23",
    "added": "2026-11-24"
-  },
-  {
-   "id": "95ti5eAXLrM",
-   "title": "安總務跟長輩玩猩猩拳 這默契還真不是普通好😂",
-   "orig": "安總務跟長輩玩猩猩拳 這默契還真不是普通好😂 #胡來旅行社2 #胡瓜 #胡小禎 #胡釋安",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "coach",
-   "channel": "客家電視 HakkaTV",
-   "published": "2026-11-22",
-   "added": "2026-11-23"
   },
   {
    "id": "aPxpDPISxWQ",
@@ -490,18 +490,6 @@
    "min": null,
    "src": "coach",
    "channel": "NateBowerFitness",
-   "published": "2026-10-16",
-   "added": "2026-11-12"
-  },
-  {
-   "id": "K8cIfSBUO6M",
-   "title": "30-Min INTENSE Combat Boxing Workout 🥊 Full Body Cardio | NO",
-   "orig": "30-Min INTENSE Combat Boxing Workout 🥊 Full Body Cardio | NO REPEATS",
-   "type": "daily",
-   "int": "hard",
-   "min": 30,
-   "src": "coach",
-   "channel": "Boxing Ready",
    "published": "2026-10-16",
    "added": "2026-11-12"
   },
