@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 18:50",
+ "updated": "2026-12-05 11:06",
  "videos": [
   {
    "id": "NYLkw7bOB6k",
@@ -36,6 +36,30 @@
    "channel": "Boxing Ready",
    "published": "2026-12-04",
    "added": "2026-12-04"
+  },
+  {
+   "id": "EUaNCvaQ058",
+   "title": "健身拳擊×初音未來〈みくみくにしてあげる♪【してやんよ〉12/4",
+   "orig": "【フィットボクシング feat. 初音ミク/みくみくにしてあげる♪【してやんよ】/♪ika feat. 初音ミク】2026年12月04日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-04",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "-7BSL3f92JQ",
+   "title": "健身拳擊3 每日訓練 12/4（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月04日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-04",
+   "added": "2026-12-05"
   },
   {
    "id": "ZXN0SlnpMZ4",
@@ -108,30 +132,6 @@
    "channel": "Boxing Ready",
    "published": "2026-12-03",
    "added": "2026-12-04"
-  },
-  {
-   "id": "7Y4tDc4Lx7U",
-   "title": "健身拳擊×初音未來〈インタビュア〉12/2",
-   "orig": "【フィットボクシング feat. 初音ミク/インタビュア/♪クワガタP feat. 巡音ルカ】2026年12月02日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-02",
-   "added": "2026-12-03"
-  },
-  {
-   "id": "Des35wP-Y_8",
-   "title": "健身拳擊3 每日訓練 12/2（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月02日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-02",
-   "added": "2026-12-03"
   },
   {
    "id": "_4FogM6qkXM",
