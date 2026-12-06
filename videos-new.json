@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-05 11:06",
+ "updated": "2026-12-06 10:47",
  "videos": [
+  {
+   "id": "-_9wWzPNJio",
+   "title": "【健身拳擊 feat. 初音ミク】2026年12月05日のミクササイズ【 @tnkknkk_ch 】",
+   "orig": "【フィットボクシング feat. 初音ミク】2026年12月05日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-05",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "6sdL5aYh1L8",
+   "title": "健身拳擊3 每日訓練 12/5（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月05日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-05",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "UY_L79AXjjE",
+   "title": "健身拳擊×初音未來〈ストレッチ feat. 鏡音レン〉第 900 天",
+   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ feat. 鏡音レン】900日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "light",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-05",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "noGedr7DAlo",
+   "title": "健身拳擊3 每日訓練 第 1189 天（Bernardo 教練）",
+   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,189日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-05",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "71-lhwSkcMc",
+   "title": "24-Min ABS & CORE Workout with Boxing Combos | Day 5 - Holid",
+   "orig": "24-Min ABS & CORE Workout with Boxing Combos | Day 5 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "normal",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-05",
+   "added": "2026-12-06"
+  },
   {
    "id": "NYLkw7bOB6k",
    "title": "健身拳擊×初音未來〈ストレッチ feat. 鏡音レン〉第 899 天",
@@ -60,54 +120,6 @@
    "channel": "カトウ@tnkknkk Ch.",
    "published": "2026-12-04",
    "added": "2026-12-05"
-  },
-  {
-   "id": "ZXN0SlnpMZ4",
-   "title": "健身拳擊×初音未來 伸展 12/3",
-   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月03日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "stretch",
-   "int": "light",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-03",
-   "added": "2026-12-04"
-  },
-  {
-   "id": "hhyNeexcthE",
-   "title": "健身拳擊3 每日訓練 12/3（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月03日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-03",
-   "added": "2026-12-04"
-  },
-  {
-   "id": "6sIcLho3cEQ",
-   "title": "健身拳擊×初音未來〈ストレッチ feat. 鏡音レン〉第 898 天",
-   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ feat. 鏡音レン】898日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "light",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-03",
-   "added": "2026-12-04"
-  },
-  {
-   "id": "M1mtfjK2Ex0",
-   "title": "健身拳擊3 每日訓練 第 1187 天（Bernardo 教練）",
-   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,187日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-03",
-   "added": "2026-12-04"
   },
   {
    "id": "Nl26jcjFz-I",
@@ -371,18 +383,6 @@
    "src": "coach",
    "channel": "NateBowerFitness",
    "published": "2026-11-01",
-   "added": "2026-11-12"
-  },
-  {
-   "id": "P475CpooIdE",
-   "title": "20-Min BOXING HIIT Workout at Home 🔥 Burn 200 Calories | No ",
-   "orig": "20-Min BOXING HIIT Workout at Home 🔥 Burn 200 Calories | No Equipment | No Repea",
-   "type": "daily",
-   "int": "hard",
-   "min": 20,
-   "src": "coach",
-   "channel": "Boxing Ready",
-   "published": "2026-10-31",
    "added": "2026-11-12"
   },
   {
