@@ -1,6 +1,30 @@
 {
- "updated": "2026-12-09 14:11",
+ "updated": "2026-12-10 17:59",
  "videos": [
+  {
+   "id": "AmJ8INs-Wbw",
+   "title": "健身拳擊×初音未來〈ぽっぴっぽー〉第 905 天",
+   "orig": "【フィットボクシング feat. 初音ミク/ぽっぴっぽー/♪ラマーズP feat. 初音ミク】905日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-10",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "yPfu69FyfNQ",
+   "title": "24-Min Military Calisthenics & Boxing Strength Workout | Day",
+   "orig": "24-Min Military Calisthenics & Boxing Strength Workout | Day 10 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "normal",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-10",
+   "added": "2026-12-10"
+  },
   {
    "id": "X9MoPhZXdqA",
    "title": "健身拳擊3 每日訓練 第 1193 天（Bernardo 教練）",
@@ -24,6 +48,66 @@
    "channel": "KarlashFit",
    "published": "2026-12-09",
    "added": "2026-12-09"
+  },
+  {
+   "id": "J87S4GxE77Q",
+   "title": "健身拳擊3 每日訓練 12/9（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月09日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-09",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "gaftmM_6nag",
+   "title": "健身拳擊×初音未來 伸展 12/9",
+   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月09日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "stretch",
+   "int": "light",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-09",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "nXkzRtcO6_Y",
+   "title": "拳擊有氧入門🥊 直拳+上勾拳,啟動核心練心肺!|WG Online",
+   "orig": "拳擊有氧入門🥊 直拳＋上勾拳，啟動核心練心肺！｜WG Online",
+   "type": "daily",
+   "int": "light",
+   "min": null,
+   "src": "coach",
+   "channel": "World Gym Taiwan",
+   "published": "2026-12-09",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "Cn2c9Aosz24",
+   "title": "24-Min Biceps & Triceps Workout with Dumbbells + Boxing | Da",
+   "orig": "24-Min Biceps & Triceps Workout with Dumbbells + Boxing | Day 9 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "normal",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-09",
+   "added": "2026-12-10"
+  },
+  {
+   "id": "eIeP4Z6aABc",
+   "title": "拳擊實戰🔥矮個子如何對戰高個子?破解身高劣勢的 3 個關鍵",
+   "orig": "拳擊實戰🔥矮個子如何對戰高個子？破解身高劣勢的 3 個關鍵",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "coach",
+   "channel": "Hu Boxing 古月拳館",
+   "published": "2026-12-09",
+   "added": "2026-12-10"
   },
   {
    "id": "Fdqj2sClq7M",
@@ -86,42 +170,6 @@
    "added": "2026-12-09"
   },
   {
-   "id": "9CxdppoJH7c",
-   "title": "健身拳擊×初音未來 伸展 12/7",
-   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月07日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "stretch",
-   "int": "light",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-07",
-   "added": "2026-12-08"
-  },
-  {
-   "id": "Lg_ALQF5wDQ",
-   "title": "健身拳擊3 每日訓練 12/7（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月07日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-07",
-   "added": "2026-12-08"
-  },
-  {
-   "id": "cS235wKYQZM",
-   "title": "健身拳擊×初音未來〈メルト〉第 902 天",
-   "orig": "【フィットボクシング feat. 初音ミク/メルト/♪ryo(supercell) feat. 初音ミク】902日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-07",
-   "added": "2026-12-08"
-  },
-  {
    "id": "AuHd7j_9eeo",
    "title": "24-Min FULL BODY Boxing HIIT Workout 🔥 Dumbbells | Day 7 - H",
    "orig": "24-Min FULL BODY Boxing HIIT Workout 🔥 Dumbbells | Day 7 - Holiday Fitness Challenge",
@@ -132,6 +180,18 @@
    "channel": "Boxing Ready",
    "published": "2026-12-07",
    "added": "2026-12-08"
+  },
+  {
+   "id": "XwKmQqlBRu8",
+   "title": "Boxing Pad Work 🥊 Road to One More Test",
+   "orig": "Boxing Pad Work 🥊 Road to One More Test",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "coach",
+   "channel": "NateBowerFitness",
+   "published": "2026-12-07",
+   "added": "2026-12-10"
   },
   {
    "id": "EAmxv9N2ooM",
@@ -218,18 +278,6 @@
    "added": "2026-12-03"
   },
   {
-   "id": "EDnsjKEQbOQ",
-   "title": "24-Min Standing Cardio Boxing HIIT Workout | Day 2 - Holiday",
-   "orig": "24-Min Standing Cardio Boxing HIIT Workout | Day 2 - Holiday Fitness Challenge",
-   "type": "daily",
-   "int": "hard",
-   "min": 24,
-   "src": "coach",
-   "channel": "Boxing Ready",
-   "published": "2026-12-02",
-   "added": "2026-12-03"
-  },
-  {
    "id": "q86rMwHQljU",
    "title": "健身拳擊3 每日遊玩 第 237 回",
    "orig": "「ﾌｨｯﾄﾎﾞｸｼﾝｸﾞ3 -Your ﾊﾟｰｿﾅﾙﾄﾚｰﾅｰ-」をﾌﾟﾚｲします！第237回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플레이합니다! 제237회",
@@ -238,18 +286,6 @@
    "min": null,
    "src": "game",
    "channel": "HOHAHIHO AKITAR",
-   "published": "2026-12-01",
-   "added": "2026-12-03"
-  },
-  {
-   "id": "oTvpiKnAyoY",
-   "title": "24-Min Boxing Workout for Core, Legs & Mobility | Day 1 - Ho",
-   "orig": "24-Min Boxing Workout for Core, Legs & Mobility | Day 1 - Holiday Fitness Challenge",
-   "type": "daily",
-   "int": "normal",
-   "min": 24,
-   "src": "coach",
-   "channel": "Boxing Ready",
    "published": "2026-12-01",
    "added": "2026-12-03"
   },
