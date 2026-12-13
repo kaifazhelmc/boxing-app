@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-12 19:31",
+ "updated": "2026-12-13 17:18",
  "videos": [
+  {
+   "id": "em-4_USNWI8",
+   "title": "24-Min Upper Body Boxing Workout with Dumbbells | Day 13 - H",
+   "orig": "24-Min Upper Body Boxing Workout with Dumbbells | Day 13 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "normal",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-13",
+   "added": "2026-12-13"
+  },
   {
    "id": "bCXfu4907K8",
    "title": "健身拳擊×初音未來〈ロミオとシンデレラ〉第 907 天",
@@ -36,6 +48,30 @@
    "channel": "Boxing Ready",
    "published": "2026-12-12",
    "added": "2026-12-12"
+  },
+  {
+   "id": "-sToko_Wi10",
+   "title": "健身拳擊×初音未來〈ぽっぴっぽー〉12/12",
+   "orig": "【フィットボクシング feat. 初音ミク/ぽっぴっぽー/♪ラマーズP feat. 初音ミク】2026年12月12日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-12",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "z0q80s9JDYY",
+   "title": "健身拳擊3 每日訓練 12/12（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月12日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-12",
+   "added": "2026-12-13"
   },
   {
    "id": "qRNib3HHkv4",
@@ -96,30 +132,6 @@
    "channel": "カトウ@tnkknkk Ch.",
    "published": "2026-12-11",
    "added": "2026-12-12"
-  },
-  {
-   "id": "JvJ5Dfg8gwk",
-   "title": "健身拳擊×初音未來 伸展 12/11",
-   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月11日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "stretch",
-   "int": "light",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-11",
-   "added": "2026-12-12"
-  },
-  {
-   "id": "AmJ8INs-Wbw",
-   "title": "健身拳擊×初音未來〈ぽっぴっぽー〉第 905 天",
-   "orig": "【フィットボクシング feat. 初音ミク/ぽっぴっぽー/♪ラマーズP feat. 初音ミク】905日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-10",
-   "added": "2026-12-10"
   },
   {
    "id": "yPfu69FyfNQ",
@@ -240,18 +252,6 @@
    "channel": "Boxing Ready",
    "published": "2026-12-06",
    "added": "2026-12-07"
-  },
-  {
-   "id": "71-lhwSkcMc",
-   "title": "24-Min ABS & CORE Workout with Boxing Combos | Day 5 - Holid",
-   "orig": "24-Min ABS & CORE Workout with Boxing Combos | Day 5 - Holiday Fitness Challenge",
-   "type": "daily",
-   "int": "normal",
-   "min": 24,
-   "src": "coach",
-   "channel": "Boxing Ready",
-   "published": "2026-12-05",
-   "added": "2026-12-06"
   },
   {
    "id": "Nl26jcjFz-I",
