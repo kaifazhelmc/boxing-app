@@ -1,6 +1,30 @@
 {
- "updated": "2026-12-13 17:18",
+ "updated": "2026-12-14 17:43",
  "videos": [
+  {
+   "id": "A_SF5eF7644",
+   "title": "健身拳擊×初音未來〈Just Be Friends〉第 908 天",
+   "orig": "【フィットボクシング feat. 初音ミク/Just Be Friends/♪Dixie Flatline feat. 巡音ルカ】908日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-14",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "Xp-vohg2XKs",
+   "title": "24-Min Fat Burning Boxing HIIT Workout | Day 14 - Holiday Fi",
+   "orig": "24-Min Fat Burning Boxing HIIT Workout | Day 14 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "hard",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-14",
+   "added": "2026-12-14"
+  },
   {
    "id": "em-4_USNWI8",
    "title": "24-Min Upper Body Boxing Workout with Dumbbells | Day 13 - H",
@@ -12,6 +36,42 @@
    "channel": "Boxing Ready",
    "published": "2026-12-13",
    "added": "2026-12-13"
+  },
+  {
+   "id": "fKkkkPYAm2c",
+   "title": "健身拳擊×初音未來 伸展 12/13",
+   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月13日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "stretch",
+   "int": "light",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-13",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "H5RsDZAFMVY",
+   "title": "健身拳擊3 每日訓練 12/13（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月13日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-13",
+   "added": "2026-12-14"
+  },
+  {
+   "id": "dB372i8mkTU",
+   "title": "健身拳擊3 每日遊玩 第 240 回",
+   "orig": "「ﾌｨｯﾄﾎﾞｸｼﾝｸﾞ3 -Your ﾊﾟｰｿﾅﾙﾄﾚｰﾅｰ-」をﾌﾟﾚｲします！第240回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플레이합니다! 제240회",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "HOHAHIHO AKITAR",
+   "published": "2026-12-13",
+   "added": "2026-12-14"
   },
   {
    "id": "bCXfu4907K8",
@@ -86,30 +146,6 @@
    "added": "2026-12-11"
   },
   {
-   "id": "STkaMhAIvLs",
-   "title": "健身拳擊3 每日訓練 第 1195 天（Bernardo 教練）",
-   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,195日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-11",
-   "added": "2026-12-11"
-  },
-  {
-   "id": "5PfTU_iYMHs",
-   "title": "【[再UP]健身拳擊 feat. 初音ミク/ぽっぴっぽー/♪ラマーズP feat. 初音ミク】905日目のエクササイズ【",
-   "orig": "【[再UP]フィットボクシング feat. 初音ミク/ぽっぴっぽー/♪ラマーズP feat. 初音ミク】905日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-11",
-   "added": "2026-12-11"
-  },
-  {
    "id": "h7_dw5Igwn0",
    "title": "24-Min Boxing & Mobility Workout - Back, Hips & Legs | Day 1",
    "orig": "24-Min Boxing & Mobility Workout - Back, Hips & Legs | Day 11 - Holiday Fitness Challenge",
@@ -120,18 +156,6 @@
    "channel": "Boxing Ready",
    "published": "2026-12-11",
    "added": "2026-12-11"
-  },
-  {
-   "id": "0dm7GDuh_Rw",
-   "title": "健身拳擊3 每日訓練 12/11（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月11日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-11",
-   "added": "2026-12-12"
   },
   {
    "id": "yPfu69FyfNQ",
@@ -238,18 +262,6 @@
    "min": null,
    "src": "game",
    "channel": "HOHAHIHO AKITAR",
-   "published": "2026-12-06",
-   "added": "2026-12-07"
-  },
-  {
-   "id": "05dY58gPj9Y",
-   "title": "24-Min Boxing & Pilated Arm Toning Workout | Day 6 - Holiday",
-   "orig": "24-Min Boxing & Pilated Arm Toning Workout | Day 6 - Holiday Fitness Challenge",
-   "type": "daily",
-   "int": "normal",
-   "min": 24,
-   "src": "coach",
-   "channel": "Boxing Ready",
    "published": "2026-12-06",
    "added": "2026-12-07"
   },
@@ -398,18 +410,6 @@
    "added": "2026-11-17"
   },
   {
-   "id": "2KhINu3OBY8",
-   "title": "健身拳擊3 每日遊玩 第 232 回",
-   "orig": "「ﾌｨｯﾄﾎﾞｸｼﾝｸﾞ3 -Your ﾊﾟｰｿﾅﾙﾄﾚｰﾅｰ-」をﾌﾟﾚｲします！第232回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플레이합니다! 제232회",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "HOHAHIHO AKITAR",
-   "published": "2026-11-14",
-   "added": "2026-11-17"
-  },
-  {
    "id": "LSps2-pOlK4",
    "title": "30分鐘 有氧運動|無跳躍、全站立|提升心肺+全身雕塑|暖身+伸展",
    "orig": "30分鐘 有氧運動｜無跳躍、全站立｜提升心肺＋全身雕塑｜暖身+伸展",
@@ -431,18 +431,6 @@
    "src": "coach",
    "channel": "NateBowerFitness",
    "published": "2026-11-01",
-   "added": "2026-11-12"
-  },
-  {
-   "id": "n3WOA-JTWx0",
-   "title": "直拳+抬膝超爆汗!拳擊有氧提升心肺🔥|WG Online",
-   "orig": "直拳＋抬膝超爆汗！拳擊有氧提升心肺🔥｜WG Online",
-   "type": "daily",
-   "int": "hard",
-   "min": null,
-   "src": "coach",
-   "channel": "World Gym Taiwan",
-   "published": "2026-10-28",
    "added": "2026-11-12"
   },
   {
