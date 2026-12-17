@@ -1,22 +1,10 @@
 {
- "updated": "2026-12-16 17:39",
+ "updated": "2026-12-17 09:58",
  "videos": [
   {
    "id": "YImojKB_TbA",
    "title": "健身拳擊×初音未來〈ワールズエンド・ダンスホール〉第 910 天",
    "orig": "【フィットボクシング feat. 初音ミク/ワールズエンド・ダンスホール/♪wowaka feat. 初音ミク＆巡音ルカ】910日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-16",
-   "added": "2026-12-16"
-  },
-  {
-   "id": "FhHJWNJwMgw",
-   "title": "健身拳擊3 每日訓練 第 1199 天（Bernardo 教練）",
-   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,199日目のエクササイズ【 @tnkknkk_ch 】",
    "type": "daily",
    "int": "normal",
    "min": null,
@@ -36,6 +24,42 @@
    "channel": "Boxing Ready",
    "published": "2026-12-16",
    "added": "2026-12-16"
+  },
+  {
+   "id": "sdyaxaI035M",
+   "title": "健身拳擊×初音未來〈ロミオとシンデレラ〉12/16",
+   "orig": "【フィットボクシング feat. 初音ミク/ロミオとシンデレラ/♪doriko feat. 初音ミク】2026年12月16日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-16",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "2y-rtVZGCxs",
+   "title": "健身拳擊3 每日訓練 12/16（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月16日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-16",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "qVuXIKaxH3M",
+   "title": "拳擊有氧前踢+側踢🔥 下肢訓練與動態平衡一次練!|WG Online",
+   "orig": "拳擊有氧前踢＋側踢🔥 下肢訓練與動態平衡一次練！｜WG Online",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "coach",
+   "channel": "World Gym Taiwan",
+   "published": "2026-12-16",
+   "added": "2026-12-17"
   },
   {
    "id": "I4a4wQSCJ_Y",
@@ -113,18 +137,6 @@
    "id": "MD6pdPUntpU",
    "title": "健身拳擊×初音未來〈ダブルラリアット〉12/14",
    "orig": "【フィットボクシング feat. 初音ミク/ダブルラリアット/アゴアニキ feat. 巡音ルカ】2026年12月14日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-14",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "aBFu3gvpwPQ",
-   "title": "健身拳擊3 每日訓練 12/14（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月14日のエクササイズ【 @tnkknkk_ch 】",
    "type": "daily",
    "int": "normal",
    "min": null,
@@ -240,6 +252,18 @@
    "channel": "Hu Boxing 古月拳館",
    "published": "2026-12-09",
    "added": "2026-12-10"
+  },
+  {
+   "id": "nXkzRtcO6_Y",
+   "title": "拳擊有氧入門🥊 直拳+上勾拳,啟動核心練心肺!|WG Online",
+   "orig": "拳擊有氧入門🥊 直拳＋上勾拳，啟動核心練心肺！｜WG Online",
+   "type": "daily",
+   "int": "light",
+   "min": null,
+   "src": "coach",
+   "channel": "World Gym Taiwan",
+   "published": "2026-12-09",
+   "added": "2026-12-17"
   },
   {
    "id": "XwKmQqlBRu8",
