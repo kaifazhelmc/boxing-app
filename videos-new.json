@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-17 09:58",
+ "updated": "2026-12-18 09:01",
  "videos": [
+  {
+   "id": "79lMj_PWKss",
+   "title": "健身拳擊×初音未來 伸展 12/17",
+   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月17日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "stretch",
+   "int": "light",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-17",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "RnIzwTE3OHU",
+   "title": "健身拳擊3 每日訓練 12/17（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月17日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-17",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "NuSGZUy2JhM",
+   "title": "健身拳擊3 每日訓練 第 1200 天（Bernardo 教練）",
+   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,200日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-17",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "Ooo8Jsfd5zg",
+   "title": "健身拳擊3 每日遊玩 第 241 回",
+   "orig": "「ﾌｨｯﾄﾎﾞｸｼﾝｸﾞ3 -Your ﾊﾟｰｿﾅﾙﾄﾚｰﾅｰ-」をﾌﾟﾚｲします！第241回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플레이합니다! 제241회",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "HOHAHIHO AKITAR",
+   "published": "2026-12-17",
+   "added": "2026-12-18"
+  },
+  {
+   "id": "hnE5XyLTRJI",
+   "title": "24-Min Boxing Workout for Stronger Core & Glutes | No Equipm",
+   "orig": "24-Min Boxing Workout for Stronger Core & Glutes | No Equipment | Day 17 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "normal",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-17",
+   "added": "2026-12-18"
+  },
   {
    "id": "YImojKB_TbA",
    "title": "健身拳擊×初音未來〈ワールズエンド・ダンスホール〉第 910 天",
@@ -98,30 +158,6 @@
    "added": "2026-12-15"
   },
   {
-   "id": "9NWJO3gDns8",
-   "title": "健身拳擊×初音未來 伸展 12/15",
-   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月15日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "stretch",
-   "int": "light",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-15",
-   "added": "2026-12-16"
-  },
-  {
-   "id": "A_SF5eF7644",
-   "title": "健身拳擊×初音未來〈Just Be Friends〉第 908 天",
-   "orig": "【フィットボクシング feat. 初音ミク/Just Be Friends/♪Dixie Flatline feat. 巡音ルカ】908日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-14",
-   "added": "2026-12-14"
-  },
-  {
    "id": "Xp-vohg2XKs",
    "title": "24-Min Fat Burning Boxing HIIT Workout | Day 14 - Holiday Fi",
    "orig": "24-Min Fat Burning Boxing HIIT Workout | Day 14 - Holiday Fitness Challenge",
@@ -132,18 +168,6 @@
    "channel": "Boxing Ready",
    "published": "2026-12-14",
    "added": "2026-12-14"
-  },
-  {
-   "id": "MD6pdPUntpU",
-   "title": "健身拳擊×初音未來〈ダブルラリアット〉12/14",
-   "orig": "【フィットボクシング feat. 初音ミク/ダブルラリアット/アゴアニキ feat. 巡音ルカ】2026年12月14日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-14",
-   "added": "2026-12-15"
   },
   {
    "id": "KCIIwmX_0_A",
@@ -230,18 +254,6 @@
    "added": "2026-12-09"
   },
   {
-   "id": "Cn2c9Aosz24",
-   "title": "24-Min Biceps & Triceps Workout with Dumbbells + Boxing | Da",
-   "orig": "24-Min Biceps & Triceps Workout with Dumbbells + Boxing | Day 9 - Holiday Fitness Challenge",
-   "type": "daily",
-   "int": "normal",
-   "min": 24,
-   "src": "coach",
-   "channel": "Boxing Ready",
-   "published": "2026-12-09",
-   "added": "2026-12-10"
-  },
-  {
    "id": "eIeP4Z6aABc",
    "title": "拳擊實戰🔥矮個子如何對戰高個子?破解身高劣勢的 3 個關鍵",
    "orig": "拳擊實戰🔥矮個子如何對戰高個子？破解身高劣勢的 3 個關鍵",
@@ -252,18 +264,6 @@
    "channel": "Hu Boxing 古月拳館",
    "published": "2026-12-09",
    "added": "2026-12-10"
-  },
-  {
-   "id": "nXkzRtcO6_Y",
-   "title": "拳擊有氧入門🥊 直拳+上勾拳,啟動核心練心肺!|WG Online",
-   "orig": "拳擊有氧入門🥊 直拳＋上勾拳，啟動核心練心肺！｜WG Online",
-   "type": "daily",
-   "int": "light",
-   "min": null,
-   "src": "coach",
-   "channel": "World Gym Taiwan",
-   "published": "2026-12-09",
-   "added": "2026-12-17"
   },
   {
    "id": "XwKmQqlBRu8",
@@ -408,18 +408,6 @@
    "channel": "KarlashFit",
    "published": "2026-11-20",
    "added": "2026-11-21"
-  },
-  {
-   "id": "Vhq2GkEsMGo",
-   "title": "健身拳擊3 每日遊玩 第 233 回",
-   "orig": "「ﾌｨｯﾄﾎﾞｸｼﾝｸﾞ3 -Your ﾊﾟｰｿﾅﾙﾄﾚｰﾅｰ-」をﾌﾟﾚｲします！第233回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플레이합니다! 제233회",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "HOHAHIHO AKITAR",
-   "published": "2026-11-16",
-   "added": "2026-11-17"
   },
   {
    "id": "VB3xcNPx6OQ",
