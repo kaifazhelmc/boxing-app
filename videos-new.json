@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-18 09:01",
+ "updated": "2026-12-19 08:55",
  "videos": [
+  {
+   "id": "Rxi4RyIVr9A",
+   "title": "健身拳擊3 每日訓練 12/18（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月18日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-18",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "aCrW-TdLtoU",
+   "title": "健身拳擊×初音未來〈Just Be Friends〉12/18",
+   "orig": "【フィットボクシング feat. 初音ミク/Just Be Friends/♪Dixie Flatline feat. 巡音ルカ】2026年12月18日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-18",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "6xIZlrE1Vvs",
+   "title": "健身拳擊×初音未來〈Tell Your World〉第 912 天",
+   "orig": "【フィットボクシング feat. 初音ミク/Tell Your World/♪livetune feat. 初音ミク】912日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-18",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "8JQ9NZVb3UI",
+   "title": "健身拳擊3 每日訓練 第 1201 天（Bernardo 教練）",
+   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,201日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-18",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "9t0HfutNlIA",
+   "title": "24-Min Cardio Boxing HIIT Workout for MAX RESULTS 🔥 | Day 18",
+   "orig": "24-Min Cardio Boxing HIIT Workout for MAX RESULTS 🔥 | Day 18 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "hard",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-18",
+   "added": "2026-12-19"
+  },
   {
    "id": "79lMj_PWKss",
    "title": "健身拳擊×初音未來 伸展 12/17",
@@ -62,16 +122,16 @@
    "added": "2026-12-18"
   },
   {
-   "id": "YImojKB_TbA",
-   "title": "健身拳擊×初音未來〈ワールズエンド・ダンスホール〉第 910 天",
-   "orig": "【フィットボクシング feat. 初音ミク/ワールズエンド・ダンスホール/♪wowaka feat. 初音ミク＆巡音ルカ】910日目のエクササイズ【 @tnkknkk_ch 】",
+   "id": "3OmwrjdhJBc",
+   "title": "健身拳擊×初音未來〈8HIT〉第 911 天",
+   "orig": "【フィットボクシング feat. 初音ミク/8HIT/♪ワンダフル☆オポチュニティ！ feat. 鏡音リン＆鏡音レン】911日目のエクササイズ【 @tnkknkk_ch 】",
    "type": "daily",
    "int": "normal",
    "min": null,
    "src": "game",
    "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-16",
-   "added": "2026-12-16"
+   "published": "2026-12-17",
+   "added": "2026-12-19"
   },
   {
    "id": "DARUNLQr3Ek",
@@ -86,30 +146,6 @@
    "added": "2026-12-16"
   },
   {
-   "id": "sdyaxaI035M",
-   "title": "健身拳擊×初音未來〈ロミオとシンデレラ〉12/16",
-   "orig": "【フィットボクシング feat. 初音ミク/ロミオとシンデレラ/♪doriko feat. 初音ミク】2026年12月16日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-16",
-   "added": "2026-12-17"
-  },
-  {
-   "id": "2y-rtVZGCxs",
-   "title": "健身拳擊3 每日訓練 12/16（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月16日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-16",
-   "added": "2026-12-17"
-  },
-  {
    "id": "qVuXIKaxH3M",
    "title": "拳擊有氧前踢+側踢🔥 下肢訓練與動態平衡一次練!|WG Online",
    "orig": "拳擊有氧前踢＋側踢🔥 下肢訓練與動態平衡一次練！｜WG Online",
@@ -120,30 +156,6 @@
    "channel": "World Gym Taiwan",
    "published": "2026-12-16",
    "added": "2026-12-17"
-  },
-  {
-   "id": "I4a4wQSCJ_Y",
-   "title": "健身拳擊3 每日訓練 12/15（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月15日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-15",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "iR3f8LN3O2U",
-   "title": "健身拳擊×初音未來〈メランコリック〉第 909 天",
-   "orig": "【フィットボクシング feat. 初音ミク/メランコリック/♪Junky feat. 鏡音リン】909日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-15",
-   "added": "2026-12-15"
   },
   {
    "id": "vCGpWGSERcA",
@@ -230,18 +242,6 @@
    "added": "2026-12-11"
   },
   {
-   "id": "yPfu69FyfNQ",
-   "title": "24-Min Military Calisthenics & Boxing Strength Workout | Day",
-   "orig": "24-Min Military Calisthenics & Boxing Strength Workout | Day 10 - Holiday Fitness Challenge",
-   "type": "daily",
-   "int": "normal",
-   "min": 24,
-   "src": "coach",
-   "channel": "Boxing Ready",
-   "published": "2026-12-10",
-   "added": "2026-12-10"
-  },
-  {
    "id": "BVhR_b3X0wM",
    "title": "Full-Body HIIT at Home | Simple Combos, Serious Sweat",
    "orig": "Full-Body HIIT at Home | Simple Combos, Serious Sweat",
@@ -264,6 +264,18 @@
    "channel": "Hu Boxing 古月拳館",
    "published": "2026-12-09",
    "added": "2026-12-10"
+  },
+  {
+   "id": "nXkzRtcO6_Y",
+   "title": "拳擊有氧入門🥊 直拳+上勾拳,啟動核心練心肺!|WG Online",
+   "orig": "拳擊有氧入門🥊 直拳＋上勾拳，啟動核心練心肺！｜WG Online",
+   "type": "daily",
+   "int": "light",
+   "min": null,
+   "src": "coach",
+   "channel": "World Gym Taiwan",
+   "published": "2026-12-09",
+   "added": "2026-12-19"
   },
   {
    "id": "XwKmQqlBRu8",
