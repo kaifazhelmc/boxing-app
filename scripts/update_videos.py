@@ -16,11 +16,11 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "videos-new.json")
 CH_CACHE = os.path.join(ROOT, "data", "channels.json")
-KEEP_DAYS = 120          # 清單只保留最近幾天上傳的影片
-MAX_ITEMS = 60
-MAX_PER_CHANNEL = 8      # 每個頻道最多保留幾部，避免每天上傳的頻道洗版
+KEEP_DAYS = 365          # 自動影片保留一年，精選跟練永久保留
+MAX_ITEMS = 160          # 自動更新清單上限（不含精選）
+MAX_PER_CHANNEL = 24     # 單一頻道的自動影片上限
 MIN_SECONDS = 600        # 未確認滿 10 分鐘的影片不收
-MAX_LEN_FETCH = 60       # 每次最多去抓幾部影片的長度
+MAX_LEN_FETCH = 100       # 每次最多去抓幾部影片的長度
 
 # 用這些影片找出要追蹤的頻道（每個頻道放一部即可）
 SEED_VIDEOS = [
@@ -31,6 +31,15 @@ SEED_VIDEOS = [
     "3QX2b0-GF90",  # 中文 每日運動
     "E9mxCo5iD7k",  # 中文 運動記錄
     "-FaPnAVQwaw",  # Fitness Boxing 2 減重日記
+    "1iYiZloUaEY",  # TheRoy：北斗拳擊每日跟練
+    "dad7exy-rLI",  # おつるい：健身拳擊各教練
+    "8A-ExjgT0cI",  # Anime Game Archive：北斗神拳
+    "l6ZhXqqLxl0",  # Ryu Nishikiyama：北斗神拳訓練
+    "KAjcFuUJbFw",  # Segata No Ken：北斗神拳訓練
+    "0znJP8C5sBs",  # Pocky：初音未來每日跟練
+    "9y4sGbeDD1M",  # 소파리 체육관：健身拳擊3
+    "yl2gUGSttkk",  # とあん：北斗神拳每日訓練
+    "JMlP6ic-JOI",  # C&D備忘錄：健身拳擊3
 ]
 
 GAME_KW = re.compile(r"fitness\s*boxing|fit\s*boxing|フィット\s*ボクシング|健身拳[擊击]|피트니스\s*복싱", re.I)
@@ -43,7 +52,7 @@ STRETCH_KW = re.compile(r"stretch|伸展|ストレッチ|暖身|warm.up|cool.dow
 TRAINERS = {"ヒロ": "Hiro", "ベルナルド": "Bernardo", "リン": "Lin", "エヴァン": "Evan", "エバン": "Evan", "ローラ": "Laura",
             "レオ": "Leo", "ジャニス": "Janice", "マルティナ": "Martina", "ステラ": "Stella", "アイシャ": "Aisha",
             "ルーシー": "Lucy", "ナオ": "Nao", "セリア": "Celia", "ヴァネッサ": "Vanessa", "ルカ": "Luka"}
-HARD_KW = re.compile(r"hiit|tabata|高強度|ハード|intense|爆汗|advanced|進階|no mercy", re.I)
+HARD_KW = re.compile(r"hiit|tabata|高強度|ハード|intense|爆汗|advanced|進階|no mercy|鬼モード", re.I)
 LIGHT_KW = re.compile(r"beginner|初學|入門|輕|かるい|easy|low impact|stretch|伸展|ストレッチ", re.I)
 MIN_KW = re.compile(r"(\d{1,2})\s*(?:-|~)?\s*(?:min|分鐘|分|minute)", re.I)
 
@@ -121,6 +130,33 @@ def seconds_by_api(ids, key):
 DIAG = {"printed": False}
 
 
+def search_seconds(video_id):
+    """從 YouTube 公開搜尋卡片讀取指定影片的片長（影片頁不可用時）。"""
+    url = "https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": video_id, "hl": "en"})
+    html = get(url)
+    response = re.search(r"\bytInitialData\s*=\s*", html)
+    if not response:
+        return None
+    data = json.JSONDecoder().raw_decode(html[response.end():])[0]
+    pending = [data]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            video = node.get("videoRenderer")
+            if isinstance(video, dict) and video.get("videoId") == video_id:
+                length = video.get("lengthText") or {}
+                shown = length.get("simpleText") or "".join(run.get("text", "") for run in length.get("runs", []))
+                if re.fullmatch(r"\d+(?::\d+){1,2}", shown):
+                    seconds = 0
+                    for part in shown.split(":"):
+                        seconds = seconds * 60 + int(part)
+                    return seconds
+            pending.extend(node.values())
+        elif isinstance(node, list):
+            pending.extend(node)
+    return None
+
+
 def video_seconds(video_id):
     """沒有 API 金鑰時：先試 YouTube 內部播放器 API，再試影片頁面；讀不到回傳 None"""
     try:
@@ -138,7 +174,10 @@ def video_seconds(video_id):
     except Exception as ex:
         if not DIAG["printed"]:
             print("  player API 失敗：", ex)
-    html = get(f"https://www.youtube.com/watch?v={video_id}&hl=zh-TW")
+    try:
+        html = get(f"https://www.youtube.com/watch?v={video_id}&hl=zh-TW")
+    except Exception:
+        return search_seconds(video_id)
     # 影片頁中的推薦影片也可能含 lengthSeconds；只接受目前影片的 player response。
     response = re.search(r"\bytInitialPlayerResponse\s*=\s*", html)
     if response:
@@ -156,7 +195,7 @@ def video_seconds(video_id):
         DIAG["printed"] = True
         t = re.search(r"<title>(.*?)</title>", html, re.S)
         print(f"  影片頁面讀不到長度（{len(html)} 字元，標題：{t.group(1)[:60] if t else '無'}，含 not a bot：{'not a bot' in html}）")
-    return None
+    return search_seconds(video_id)
 
 
 def classify(title, desc=""):
@@ -198,7 +237,9 @@ def from_rss(channel_id):
 
 def from_api(key):
     after = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    queries = ["健身拳擊 每日", "Fitness Boxing daily workout", "フィットボクシング デイリー", "Fitness Boxing Fist of the North Star workout", "Fitness Boxing feat Hatsune Miku workout"]
+    queries = ["健身拳擊 每日訓練", "Fitness Boxing 2 daily workout", "Fitness Boxing 3 daily workout",
+               "フィットボクシング デイリー", "Fitness Boxing Fist of the North Star workout",
+               "Fitness Boxing feat Hatsune Miku workout", "フィットボクシング 初音ミク デイリー", "피트니스 복싱 데일리 운동"]
     out = []
     for q in queries:
         params = urllib.parse.urlencode({"part": "snippet", "q": q, "type": "video", "videoEmbeddable": "true",
@@ -246,11 +287,15 @@ def main():
     old = {v["id"]: v for v in load_json(OUT, {}).get("videos", [])}
     cutoff = (datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
     today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+    # 經人工檢查並確認片長的精選跟練不受日期與頻道上限影響。
+    curated = {vid: v for vid, v in old.items() if v.get("curated")
+               and v.get("src") == "game" and v.get("type") == "daily"
+               and v.get("sec", 0) >= MIN_SECONDS and GAME_KW.search(v.get("orig") or v.get("title", ""))}
     pool = {}
     # 新資料優先，舊清單保留已確認片長的影片。
     for v in found + list(old.values()):
         vid = v.get("id")
-        if not vid or vid in pool:
+        if not vid or vid in pool or vid in curated:
             continue
         orig = unicodedata.normalize("NFKC", v.get("orig") or v["title"])
         desc = v.get("desc", "")
@@ -303,12 +348,12 @@ def main():
         per[ch] = per.get(ch, 0) + 1
         if per[ch] <= MAX_PER_CHANNEL:
             keep.append(v)
-    vids = keep[:MAX_ITEMS]
+    vids = keep[:MAX_ITEMS] + list(curated.values())
     new_count = len([v for v in vids if v["id"] not in old])
     result = {"updated": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"), "videos": vids}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
-    print(f"共 {len(vids)} 部，本次新增 {new_count} 部")
+    print(f"共 {len(vids)} 部（精選 {len(curated)} 部），本次新增 {new_count} 部")
 
 
 if __name__ == "__main__":

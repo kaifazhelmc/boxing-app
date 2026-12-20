@@ -52,6 +52,7 @@ button:active{transform:scale(.97)}
 .dot.today{outline:2px solid var(--accent2)}
 .rec{display:flex;gap:12px;align-items:center}
 .thumb{width:120px;aspect-ratio:16/9;border-radius:10px;background:#000 center/cover no-repeat;flex-shrink:0;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .thumb .len{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.75);font-size:11px;padding:1px 5px;border-radius:4px}
 .list{display:flex;flex-direction:column;gap:10px}
 .item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px;cursor:pointer}
@@ -718,22 +719,26 @@ function pickRec(exclude){
   const daily = S.videos.filter(v=>isWorkoutVideo(v) && !v.noEmbed);
   if(!daily.length) return null;
   const want = S.mood==="tired" ? ["light"] : S.mood==="good" ? (weekend?["hard","normal"]:["normal","hard"]) : (weekend?["normal","hard"]:["normal","light"]);
-  let pool = daily.filter(v=>want.includes(v.int) && v.id!==exclude);
-  // 平日只推確定 25 分鐘內的（長度未知的不推，免得推到 1 小時的）
-  if(!weekend){ const short = pool.filter(v=>v.min && v.min<=25); if(short.length) pool=short; }
-  if(!pool.length) pool=daily.filter(v=>v.id!==exclude);
-  if(!pool.length) pool=daily;
-  const last={}; S.logs.forEach(l=>{ last[l.id]=l.date; });
-  const isFresh = v=>v.isNew && !last[v.id];
-  const fresh = pool.filter(isFresh), rest = pool.filter(v=>!isFresh(v));
-  // 新影片大約每 3 次推 1 次；其他優先推最久沒打的，最愛的稍微加權
-  let src = rest.length ? rest : fresh;
-  if(fresh.length && rest.length && Math.random()<1/3) src = fresh;
-  src = src.slice().sort((a,b)=>(last[a.id]||"0").localeCompare(last[b.id]||"0") || (b.fav?1:0)-(a.fav?1:0));
-  const top = src.slice(0, Math.min(3,src.length));
-  const favTop = top.filter(v=>v.fav);
-  const pickFrom = favTop.length && Math.random()<.5 ? favTop : top;
-  return pickFrom[Math.floor(Math.random()*pickFrom.length)];
+  const alternatives=daily.filter(v=>v.id!==exclude);
+  let pool=alternatives.length ? alternatives : daily;
+  const last={}; S.logs.forEach(l=>{ if(!last[l.id] || l.date>last[l.id]) last[l.id]=l.date; });
+  // 優先未練過的影片，平日仍先找 10–25 分鐘、週末先找 60 分鐘內的課程。
+  const preferredLength=pool.filter(v=>v.min && v.min<=(weekend?60:25));
+  const unplayed=pool.filter(v=>!last[v.id]);
+  const shortUnplayed=preferredLength.filter(v=>!last[v.id]);
+  if(shortUnplayed.length) pool=shortUnplayed;
+  else if(unplayed.length){
+    const practical=unplayed.filter(v=>v.min && v.min<=60);
+    pool=practical.length ? practical : (preferredLength.length ? preferredLength : unplayed);
+  } else if(preferredLength.length) pool=preferredLength;
+  const moodMatches=pool.filter(v=>want.includes(v.int));
+  if(moodMatches.length) pool=moodMatches;
+  pool=pool.slice().sort((a,b)=>(last[a.id]||"0").localeCompare(last[b.id]||"0") || (b.fav?1:0)-(a.fav?1:0));
+  const oldest=last[pool[0].id]||"0";
+  const choices=pool.filter(v=>(last[v.id]||"0")===oldest);
+  const favorites=choices.filter(v=>v.fav);
+  const options=favorites.length && Math.random()<0.5 ? favorites : choices;
+  return options[Math.floor(Math.random()*options.length)];
 }
 function renderRec(force){
   let v = (!force && recId) ? S.videos.find(x=>x.id===recId && isWorkoutVideo(x)) : null;
@@ -749,7 +754,7 @@ function renderRec(force){
 /* ---------- 影片庫 ---------- */
 let fInt="all", fSrc="all", fLen="all", libQ="";
 const F_OPTS = {
-  src:[["all","全部"],["fav","⭐ 最愛"],["new","🆕 新影片"],["mine","自己加的"]],
+  src:[["all","全部"],["fav","⭐ 最愛"],["unplayed","未練過"],["new","🆕 新影片"],["mine","自己加的"]],
   int:[["all","全部"],["light","輕"],["normal","一般"],["hard","高強度"]],
   len:[["all","全部"],["s","10–15 分"],["m","16–30 分"],["l","30 分以上"]]
 };
@@ -770,9 +775,10 @@ function renderFilters(){
   chips($("#fInt"), F_OPTS.int, fInt, k=>{fInt=k;renderFilters();renderLib();});
   chips($("#fLen"), F_OPTS.len, fLen, k=>{fLen=k;renderFilters();renderLib();});
 }
-function srcMatch(v){
+function srcMatch(v, count){
   if(fSrc==="all") return true;
   if(fSrc==="new") return v.isNew;
+  if(fSrc==="unplayed") return !count;
   if(fSrc==="fav") return v.fav;
   return v.src===fSrc;
 }
@@ -788,16 +794,17 @@ function renderLib(){
   const cnt={}; S.logs.forEach(l=>cnt[l.id]=(cnt[l.id]||0)+1);
   const q=libQ.trim().toLowerCase();
   const workouts = S.videos.filter(isWorkoutVideo);
-  const list = workouts.filter(v=>srcMatch(v)&&(fInt==="all"||v.int===fInt)&&lenOk(v)
+  const list = workouts.filter(v=>srcMatch(v,cnt[v.id])&&(fInt==="all"||v.int===fInt)&&lenOk(v)
     && (!q || [v.title,v.orig,v.channel].some(x=>x && String(x).toLowerCase().includes(q))));
   // 排序：最愛 → 自己加的／預設 → 新影片（依上傳日）
   list.sort((a,b)=>(b.fav?1:0)-(a.fav?1:0) || (a.isNew?1:0)-(b.isNew?1:0) || (a.isNew&&b.isNew ? (b.published||"").localeCompare(a.published||"") : 0));
-  $("#libCount").textContent = `共 ${list.length} 部${list.length!==workouts.length?`（全部 ${workouts.length} 部）`:""}・Switch 健身拳擊・10 分鐘以上・長按影片可編輯` + (S.newUpdated?`・新影片更新於 ${S.newUpdated.slice(5)}`:"");
+  const unplayedCount=workouts.filter(v=>!cnt[v.id]).length;
+  $("#libCount").textContent = `共 ${list.length} 部${list.length!==workouts.length?`（全部 ${workouts.length} 部）`:""}・${unplayedCount} 部未練過・10 分鐘以上` + (S.newUpdated?`・新影片更新於 ${S.newUpdated.slice(5)}`:"");
   $("#libList").innerHTML = list.length ? list.map(v=>`
     <div class="item" data-id="${v.id}">
-      <div class="thumb" style="width:110px;background-image:url(${thumb(v.id)})">${v.min?`<span class="len">${v.min} 分</span>`:""}</div>
+      <div class="thumb" style="width:110px"><img src="${thumb(v.id)}" loading="lazy" decoding="async" alt="">${v.min?`<span class="len">${v.min} 分</span>`:""}</div>
       <div class="meta"><div class="t">${esc(v.title)}</div>
-        <div class="tags"><span class="tag ${v.int}">${INT_TXT[v.int]}</span><span class="tag">${TYPE_TXT[v.type]||""}</span><span class="tag">${SRC_TXT[v.src]||""}</span>${cnt[v.id]?`<span class="tag done">打過 ${cnt[v.id]} 次</span>`:""}${v.noEmbed?`<span class="tag hard">需到 YouTube 看</span>`:""}${v.isNew&&!cnt[v.id]?`<span class="tag" style="background:var(--accent);color:#fff">NEW</span>`:""}${v.published?`<span class="tag">${v.published.slice(5).replace("-","/")} 上傳</span>`:""}</div></div>
+        <div class="tags"><span class="tag ${v.int}">${INT_TXT[v.int]}</span><span class="tag">${TYPE_TXT[v.type]||""}</span><span class="tag">${SRC_TXT[v.src]||""}</span>${cnt[v.id]?`<span class="tag done">打過 ${cnt[v.id]} 次</span>`:""}${v.noEmbed?`<span class="tag hard">需到 YouTube 看</span>`:""}${v.isNew&&!cnt[v.id]?`<span class="tag" style="background:var(--accent);color:#fff">NEW</span>`:""}${v.published?`<span class="tag">${v.published.replaceAll("-","/")} 上傳</span>`:""}</div></div>
       <button class="fav ${v.fav?"on":""}" data-fav="${v.id}" title="最愛">${v.fav?"★":"☆"}</button>
     </div>`).join("") : '<div class="empty">沒有符合條件的影片</div>';
   $("#libList").querySelectorAll(".item").forEach(it=>{
@@ -1406,7 +1413,7 @@ setTimeout(syncNewVideos, 2600);
 })();
 
 /* ---------- PWA ---------- */
-const APP_VERSION = "2026.12.21-1";
+const APP_VERSION = "2026.12.21-2";
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
     // 每次回到 App 都檢查有沒有新版
