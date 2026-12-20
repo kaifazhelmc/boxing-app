@@ -444,9 +444,10 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   <div class="row between"><b>新增影片</b><button class="ghost" data-close>✕</button></div>
   <label>YouTube 網址</label><input id="aUrl" placeholder="https://www.youtube.com/watch?v=...">
   <label>名稱</label><input id="aTitle" placeholder="例如：健身拳擊 每日訓練 20 分">
-  <label>類型</label><select id="aType"><option value="daily">每日訓練</option><option value="tutorial">動作教學</option><option value="stretch">伸展</option></select>
+  <div class="sub" style="margin-top:8px">請新增 Switch 健身拳擊系列的完整跟練影片。</div>
   <label>強度</label><select id="aInt"><option value="light">輕</option><option value="normal" selected>一般</option><option value="hard">高強度</option></select>
-  <label>長度（分鐘，可留空，第一次播放會自動抓）</label><input id="aMin" type="number" inputmode="numeric">
+  <label>長度（分鐘，至少 10 分鐘）</label><input id="aMin" type="number" min="10" inputmode="numeric">
+  <label><input id="aGame" type="checkbox" style="width:auto"> 確認這是 Switch 健身拳擊跟練影片</label>
   <button class="primary bigdone" style="margin-top:16px" id="aSave">儲存</button>
 </div></div>
 
@@ -490,7 +491,6 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   <div class="row between"><b>影片選項</b><button class="ghost" data-close>✕</button></div>
   <div class="sub" id="vmOrig" style="margin-top:4px"></div>
   <label>名稱</label><input id="vmTitle">
-  <label>類型</label><select id="vmType"><option value="daily">每日訓練</option><option value="tutorial">動作教學</option><option value="stretch">伸展</option></select>
   <label>強度</label>
   <div class="seg" id="vmInt"><button data-i="light">輕</button><button data-i="normal">一般</button><button data-i="hard">高強度</button></div>
   <label>長度（分鐘）</label><input id="vmMin" type="number" inputmode="numeric" placeholder="未知">
@@ -506,7 +506,6 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
 <div class="modal" id="filterModal"><div class="sheet">
   <div class="row between"><b>篩選影片</b><button class="ghost" data-close>✕</button></div>
   <div class="fgroup"><span class="sub">來源</span><div class="row" id="fSrc"></div></div>
-  <div class="fgroup"><span class="sub">類型</span><div class="row" id="fType"></div></div>
   <div class="fgroup"><span class="sub">強度</span><div class="row" id="fInt"></div></div>
   <div class="fgroup"><span class="sub">長度</span><div class="row" id="fLen"></div></div>
   <div class="row" style="margin-top:16px">
@@ -520,58 +519,42 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
 <script src="chars.js"></script>
 <script>
 /* ---------- 預設影片 ---------- */
-// src: game = 健身拳擊遊戲畫面, coach = 真人教練跟練
+// 只收 Switch 健身拳擊系列的完整跟練，片長至少 10 分鐘。
 const DEFAULT_VIDEOS = [
-  /* ===== 健身拳擊（遊戲畫面） ===== */
-  {id:"WZ3T32Cljo8", title:"健身拳擊2 全動作教學（逐一示範每個動作）", type:"tutorial", int:"light", min:null, src:"game"},
-  {id:"XNlqzUsetPQ", title:"健身拳擊2 Evan 伸展操 5 分鐘", type:"stretch", int:"light", min:5, src:"game"},
-  {id:"YiIC9E8j4PI", title:"每日訓練：伸展＋基礎組合拳 #1 #2（入門）", type:"daily", int:"light", min:null, src:"game"},
-  {id:"2JmQi2zXfaA", title:"跟 Lin 教練練拳（體驗版）", type:"daily", int:"light", min:null, src:"game"},
-  {id:"SF5tYerzpZ8", title:"每日訓練 #2：Lin 教練", type:"daily", int:"light", min:null, src:"game"},
-  {id:"Y_Vctlnysf4", title:"輕強度：中級組合拳 1（Laura 教練）", type:"daily", int:"light", min:null, src:"game"},
-  {id:"e8A6fbci8YE", title:"跟 Laura 教練練拳", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"sDv059_q2wI", title:"跟 Evan 教練練拳", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"cf7sY9VfR_w", title:"新教練 Leo 練拳", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"YLhtPnGE5kE", title:"每日訓練 18 分鐘（tnkk 2024/02/17）", type:"daily", int:"normal", min:18, src:"game"},
-  {id:"FAOxczTc9VM", title:"每日訓練 18 分鐘（tnkk 2024/02/25）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"ZJ6Q81LMRBM", title:"每日訓練（tnkk 2024/04/15）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"NVmtozWK5Og", title:"每日訓練（tnkk 2024/04/30）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"CVqoUMr0sRU", title:"每日訓練（tnkk 2024/05/13）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"-4wn6OX-5n8", title:"每日訓練（tnkk 2024/05/22）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"xP5M1Z-OvyQ", title:"每日訓練（tnkk 2024/10/13）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"aM7gt9cZ_9o", title:"每日訓練（tnkk 2024/10/14）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"3QX2b0-GF90", title:"每日運動 #196（中文頻道）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"-FaPnAVQwaw", title:"減重日記 Day 75 每日訓練", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"TeewPgDd-jY", title:"減重日記 Day 83 每日訓練", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"lKrgwGzo-yE", title:"深夜每日訓練（Martina 教練）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"0wx2CCrmXGI", title:"健身拳擊3 每日訓練（減重 30 分＋打靶）", type:"daily", int:"normal", min:null, src:"game"},
-  {id:"mZTr0BoZ4B8", title:"Janice 教練毫不留情的每日訓練", type:"daily", int:"hard", min:null, src:"game"},
-  {id:"hiKD_8bIEi0", title:"40 分鐘完整版（週末用）", type:"daily", int:"hard", min:40, src:"game"},
-  {id:"K4rojLbx1GU", title:"每日 45 分鐘（中文頻道，含分段時間）", type:"daily", int:"hard", min:null, src:"game"},
-  /* ===== 真人教練跟練 ===== */
-  {id:"ZPMJ0ewddQI", title:"5 分鐘高強度有氧拳擊操（大愛運動教練）", type:"daily", int:"hard", min:5, src:"coach"},
-  {id:"gbFyNmmYASQ", title:"十分鐘拳擊運動（古月拳館）", type:"daily", int:"light", min:10, src:"coach"},
-  {id:"0IaQAaI0aos", title:"10 分鐘拳擊有氧燃脂（全站立）", type:"daily", int:"normal", min:10, src:"coach"},
-  {id:"7PCYxd3uhVY", title:"10 分鐘高強度空拳（Nate Bower）", type:"daily", int:"hard", min:10, src:"coach"},
-  {id:"YpKHrsChCKw", title:"15 分鐘拳擊有氧初學者（WG Online）", type:"daily", int:"light", min:15, src:"coach"},
-  {id:"sVPZP3HSl3s", title:"20 分鐘初學者拳擊（不重複動作）", type:"daily", int:"light", min:20, src:"coach"},
-  {id:"EB1UwmjOdYo", title:"20 分鐘拳擊：練姿勢與步法", type:"daily", int:"light", min:20, src:"coach"},
-  {id:"P475CpooIdE", title:"20 分鐘拳擊 HIIT（初學者）", type:"daily", int:"normal", min:20, src:"coach"},
-  {id:"grq7zfaAWLA", title:"20 分鐘空拳跟練", type:"daily", int:"normal", min:20, src:"coach"},
-  {id:"pMbB7JIdYL0", title:"20 分鐘居家拳擊訓練（Tony Jeffries）", type:"daily", int:"normal", min:20, src:"coach"},
-  {id:"MC7niyr0rxo", title:"20 分鐘拳擊 Tabata", type:"daily", int:"hard", min:20, src:"coach"},
-  {id:"C_KIMIZlvnY", title:"20 分鐘空拳循環 HIIT（不重複）", type:"daily", int:"hard", min:20, src:"coach"},
-  {id:"s_CsbU4yrmo", title:"25 分鐘拳擊肌訓 EP01（客家電視《停動停動好健康》）", type:"daily", int:"normal", min:25, src:"coach"},
-  {id:"aS7EXMG2bOo", title:"30 分鐘拳擊有氧＋肌力（May，初中階）", type:"daily", int:"normal", min:30, src:"coach"},
-  {id:"c2Nw2h-GDd0", title:"有氧拳擊 2.0：30 分鐘中高強度（May）", type:"daily", int:"hard", min:30, src:"coach"},
-  {id:"AC2uKFMj1AE", title:"30 分鐘拳擊 Tabata 燃脂（May）", type:"daily", int:"hard", min:30, src:"coach"},
-  {id:"zyI0cH_Erzg", title:"30 分鐘拳擊循環訓練（李俊明教練）", type:"daily", int:"hard", min:30, src:"coach"},
-  {id:"QKXE2q-eQ1U", title:"30 分鐘高強度拳擊有氧＋伸展（日本）", type:"daily", int:"hard", min:30, src:"coach"}
+  {id:"2JmQi2zXfaA", title:"跟 Lin 教練練拳（體驗版）", type:"daily", int:"light", min:13, sec:765, src:"game"},
+  {id:"SF5tYerzpZ8", title:"每日訓練 #2：Lin 教練", type:"daily", int:"light", min:12, sec:691, src:"game"},
+  {id:"YLhtPnGE5kE", title:"每日訓練（tnkk 2024/02/17）", type:"daily", int:"normal", min:22, sec:1334, src:"game"},
+  {id:"FAOxczTc9VM", title:"每日訓練（tnkk 2024/02/25）", type:"daily", int:"normal", min:25, sec:1475, src:"game"},
+  {id:"ZJ6Q81LMRBM", title:"每日訓練（tnkk 2024/04/15）", type:"daily", int:"normal", min:18, sec:1065, src:"game"},
+  {id:"NVmtozWK5Og", title:"每日訓練（tnkk 2024/04/30）", type:"daily", int:"normal", min:24, sec:1454, src:"game"},
+  {id:"CVqoUMr0sRU", title:"每日訓練（tnkk 2024/05/13）", type:"daily", int:"normal", min:21, sec:1235, src:"game"},
+  {id:"-4wn6OX-5n8", title:"每日訓練（tnkk 2024/05/22）", type:"daily", int:"normal", min:22, sec:1326, src:"game"},
+  {id:"xP5M1Z-OvyQ", title:"每日訓練（tnkk 2024/10/13）", type:"daily", int:"normal", min:18, sec:1065, src:"game"},
+  {id:"aM7gt9cZ_9o", title:"每日訓練（tnkk 2024/10/14）", type:"daily", int:"normal", min:17, sec:1040, src:"game"},
+  {id:"3QX2b0-GF90", title:"每日運動 #196（中文頻道）", type:"daily", int:"normal", min:43, sec:2566, src:"game"},
+  {id:"-FaPnAVQwaw", title:"減重日記 Day 75 每日訓練", type:"daily", int:"normal", min:25, sec:1499, src:"game"},
+  {id:"TeewPgDd-jY", title:"減重日記 Day 83 每日訓練", type:"daily", int:"normal", min:29, sec:1725, src:"game"},
+  {id:"lKrgwGzo-yE", title:"深夜每日訓練（Martina 教練）", type:"daily", int:"normal", min:51, sec:3041, src:"game"},
+  {id:"0wx2CCrmXGI", title:"健身拳擊3 每日訓練（減重 30 分＋打靶）", type:"daily", int:"normal", min:83, sec:4971, src:"game"},
+  {id:"mZTr0BoZ4B8", title:"Janice 教練毫不留情的每日訓練", type:"daily", int:"hard", min:31, sec:1846, src:"game"},
+  {id:"hiKD_8bIEi0", title:"完整版（週末用）", type:"daily", int:"hard", min:41, sec:2454, src:"game"},
+  {id:"K4rojLbx1GU", title:"每日訓練（中文頻道，含分段時間）", type:"daily", int:"hard", min:58, sec:3452, src:"game"},
 ];
-const LIB_VER = 2;
+const LIB_VER = 3;
+const DEFAULT_BY_ID = new Map(DEFAULT_VIDEOS.map(v=>[v.id,v]));
+const EXCLUDED_VIDEOS = new Set(["6xIZlrE1Vvs", "8JQ9NZVb3UI", "NnFruM-jc5Y", "Rxi4RyIVr9A", "WZ3T32Cljo8", "XNlqzUsetPQ", "Y_Vctlnysf4", "YiIC9E8j4PI", "aCrW-TdLtoU", "bvQm4RdNlEA", "cf7sY9VfR_w", "e8A6fbci8YE", "iG31de7N0zc", "sDv059_q2wI"]);
+const GAME_TITLE = /fitness\s*boxing|fit\s*boxing|フィット\s*ボクシング|健身拳[擊击]|피트니스\s*복싱/i;
+function isWorkoutVideo(v){
+  if(!v || EXCLUDED_VIDEOS.has(v.id) || v.type!=="daily") return false;
+  const seed=DEFAULT_BY_ID.get(v.id);
+  const game=seed || (v.src==="game" && GAME_TITLE.test((v.orig||v.title||"").normalize("NFKC")))
+    || (v.src==="mine" && (v.gameConfirmed || GAME_TITLE.test((v.orig||v.title||"").normalize("NFKC"))));
+  const sec=v.sec ?? seed?.sec;
+  return !!game && (sec!=null ? sec>=600 : v.src==="mine" && Number(v.min)>=10);
+}
 const INT_TXT = {light:"輕", normal:"一般", hard:"高強度"};
 const TYPE_TXT = {daily:"每日訓練", tutorial:"動作教學", stretch:"伸展"};
-const SRC_TXT = {game:"健身拳擊", coach:"教練跟練", mine:"自己加的"};
+const SRC_TXT = {game:"Switch 健身拳擊", mine:"自己加的"};
 const KEY = "boxingapp.v1";
 
 /* ---------- 儲存 ---------- */
@@ -579,17 +562,18 @@ let S = {videos: DEFAULT_VIDEOS.map(v=>({...v})), logs: [], pos:{}, mood:"ok", s
 try{ const raw = localStorage.getItem(KEY); if(raw){ S = Object.assign(S, JSON.parse(raw)); } }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 // 影片庫更新：把新版預設影片補進舊資料（自己刪掉的不會再出現）
-(function migrateLib(){
+function migrateLib(){
   if(!Array.isArray(S.deleted)) S.deleted=[];
   const defs = Object.fromEntries(DEFAULT_VIDEOS.map(v=>[v.id,v]));
-  S.videos.forEach(v=>{ if(!v.src) v.src = defs[v.id] ? defs[v.id].src : "mine"; if(defs[v.id] && v.type!==defs[v.id].type) v.type=defs[v.id].type; });
+  S.videos.forEach(v=>{ if(!v.src) v.src = defs[v.id] ? defs[v.id].src : "mine"; if(defs[v.id]){ v.src="game"; v.type=defs[v.id].type; if(v.sec==null){ v.sec=defs[v.id].sec; v.min=defs[v.id].min; } } });
   if((S.libVer||1) < LIB_VER){
     const have = new Set(S.videos.map(v=>v.id));
     DEFAULT_VIDEOS.forEach(v=>{ if(!have.has(v.id) && !S.deleted.includes(v.id)) S.videos.push({...v}); });
     S.libVer = LIB_VER;
   }
   save();
-})();
+}
+migrateLib();
 
 /* ---------- 職業 / 等級 ---------- */
 const TIER_LV = [1, 10, 30, 60, 100];
@@ -731,10 +715,8 @@ function renderNag(){
 let recId=null;
 function pickRec(exclude){
   const wd=new Date().getDay(), weekend = wd===0||wd===6;
-  const daily = S.videos.filter(v=>v.type==="daily" && !v.noEmbed);
+  const daily = S.videos.filter(v=>isWorkoutVideo(v) && !v.noEmbed);
   if(!daily.length) return null;
-  // 還沒做過任何訓練 → 先推教學
-  if(!S.logs.length){ const t=S.videos.find(v=>v.type==="tutorial"); if(t && exclude!==t.id) return t; }
   const want = S.mood==="tired" ? ["light"] : S.mood==="good" ? (weekend?["hard","normal"]:["normal","hard"]) : (weekend?["normal","hard"]:["normal","light"]);
   let pool = daily.filter(v=>want.includes(v.int) && v.id!==exclude);
   // 平日只推確定 25 分鐘內的（長度未知的不推，免得推到 1 小時的）
@@ -754,7 +736,7 @@ function pickRec(exclude){
   return pickFrom[Math.floor(Math.random()*pickFrom.length)];
 }
 function renderRec(force){
-  let v = (!force && recId) ? S.videos.find(x=>x.id===recId) : null;
+  let v = (!force && recId) ? S.videos.find(x=>x.id===recId && isWorkoutVideo(x)) : null;
   if(!v){ v = pickRec(force?recId:null); recId = v?v.id:null; }
   if(!v){ $("#recCard").innerHTML='<div class="empty">影片庫裡還沒有每日訓練影片</div>'; return; }
   $("#recCard").innerHTML = `<div class="rec">
@@ -765,16 +747,15 @@ function renderRec(force){
 }
 
 /* ---------- 影片庫 ---------- */
-let fType="all", fInt="all", fSrc="all", fLen="all", libQ="";
+let fInt="all", fSrc="all", fLen="all", libQ="";
 const F_OPTS = {
-  src:[["all","全部"],["fav","⭐ 最愛"],["new","🆕 新影片"],["game","健身拳擊"],["coach","教練跟練"],["mine","自己加的"]],
-  type:[["all","全部"],["daily","每日訓練"],["tutorial","動作教學"],["stretch","伸展"]],
+  src:[["all","全部"],["fav","⭐ 最愛"],["new","🆕 新影片"],["mine","自己加的"]],
   int:[["all","全部"],["light","輕"],["normal","一般"],["hard","高強度"]],
-  len:[["all","全部"],["s","15 分內"],["m","16–30 分"],["l","30 分以上"],["unk","長度未知"]]
+  len:[["all","全部"],["s","10–15 分"],["m","16–30 分"],["l","30 分以上"]]
 };
 function lenOk(v){
   if(fLen==="all") return true;
-  if(!v.min) return fLen==="unk";
+  if(!v.min) return false;
   if(fLen==="s") return v.min<=15;
   if(fLen==="m") return v.min>15 && v.min<=30;
   if(fLen==="l") return v.min>30;
@@ -786,7 +767,6 @@ function chips(el, opts, cur, cb){
 }
 function renderFilters(){
   chips($("#fSrc"), F_OPTS.src, fSrc, k=>{fSrc=k;renderFilters();renderLib();});
-  chips($("#fType"), F_OPTS.type, fType, k=>{fType=k;renderFilters();renderLib();});
   chips($("#fInt"), F_OPTS.int, fInt, k=>{fInt=k;renderFilters();renderLib();});
   chips($("#fLen"), F_OPTS.len, fLen, k=>{fLen=k;renderFilters();renderLib();});
 }
@@ -800,19 +780,19 @@ function renderLib(){
   // 目前套用的篩選，用小標籤顯示，點一下就取消
   const act=[]; const lbl=(g,k)=>F_OPTS[g].find(x=>x[0]===k)[1];
   if(fSrc!=="all") act.push(["src",lbl("src",fSrc)]);
-  if(fType!=="all") act.push(["type",lbl("type",fType)]);
   if(fInt!=="all") act.push(["int",lbl("int",fInt)]);
   if(fLen!=="all") act.push(["len",lbl("len",fLen)]);
   $("#fCount").innerHTML = act.length?`<span class="fbadge">${act.length}</span>`:"";
   $("#activeF").innerHTML = act.map(([g,t])=>`<button data-g="${g}">${t} ✕</button>`).join("");
-  $("#activeF").querySelectorAll("button").forEach(b=>b.onclick=()=>{ ({src:()=>fSrc="all",type:()=>fType="all",int:()=>fInt="all",len:()=>fLen="all"})[b.dataset.g](); renderLib(); });
+  $("#activeF").querySelectorAll("button").forEach(b=>b.onclick=()=>{ ({src:()=>fSrc="all",int:()=>fInt="all",len:()=>fLen="all"})[b.dataset.g](); renderLib(); });
   const cnt={}; S.logs.forEach(l=>cnt[l.id]=(cnt[l.id]||0)+1);
   const q=libQ.trim().toLowerCase();
-  const list = S.videos.filter(v=>srcMatch(v)&&(fType==="all"||v.type===fType)&&(fInt==="all"||v.int===fInt)&&lenOk(v)
+  const workouts = S.videos.filter(isWorkoutVideo);
+  const list = workouts.filter(v=>srcMatch(v)&&(fInt==="all"||v.int===fInt)&&lenOk(v)
     && (!q || [v.title,v.orig,v.channel].some(x=>x && String(x).toLowerCase().includes(q))));
   // 排序：最愛 → 自己加的／預設 → 新影片（依上傳日）
   list.sort((a,b)=>(b.fav?1:0)-(a.fav?1:0) || (a.isNew?1:0)-(b.isNew?1:0) || (a.isNew&&b.isNew ? (b.published||"").localeCompare(a.published||"") : 0));
-  $("#libCount").textContent = `共 ${list.length} 部${list.length!==S.videos.length?`（全部 ${S.videos.length} 部）`:""}・長按影片可以改資料、刪除` + (S.newUpdated?`・新影片更新於 ${S.newUpdated.slice(5)}`:"");
+  $("#libCount").textContent = `共 ${list.length} 部${list.length!==workouts.length?`（全部 ${workouts.length} 部）`:""}・Switch 健身拳擊・10 分鐘以上・長按影片可編輯` + (S.newUpdated?`・新影片更新於 ${S.newUpdated.slice(5)}`:"");
   $("#libList").innerHTML = list.length ? list.map(v=>`
     <div class="item" data-id="${v.id}">
       <div class="thumb" style="width:110px;background-image:url(${thumb(v.id)})">${v.min?`<span class="len">${v.min} 分</span>`:""}</div>
@@ -839,7 +819,7 @@ function renderLib(){
 function toggleFav(id){ const v=S.videos.find(x=>x.id===id); if(!v) return; v.fav=!v.fav; save(); cloudDirty=true; toast(v.fav?"已加入最愛 ⭐":"已從最愛移除"); renderLib(); }
 $("#libQ").addEventListener("input",e=>{ libQ=e.target.value; renderLib(); });
 $("#filterBtn").onclick=()=>{ renderFilters(); openModal("#filterModal"); };
-$("#fReset").onclick=()=>{ fSrc=fType=fInt=fLen="all"; renderFilters(); renderLib(); };
+$("#fReset").onclick=()=>{ fSrc=fInt=fLen="all"; renderFilters(); renderLib(); };
 
 // 影片選項（長按）
 let vmId=null, vmInt="normal";
@@ -847,7 +827,7 @@ function segPick(el, val, attr){ el.querySelectorAll("button").forEach(b=>b.clas
 function openVidModal(id){
   const v=S.videos.find(x=>x.id===id); if(!v) return; vmId=id; vmInt=v.int||"normal";
   $("#vmOrig").textContent = (v.orig && v.orig!==v.title ? "原標題："+v.orig : "") + (v.channel?`${v.orig&&v.orig!==v.title?"・":""}頻道：${v.channel}`:"");
-  $("#vmTitle").value=v.title; $("#vmType").value=v.type||"daily"; $("#vmMin").value=v.min||"";
+  $("#vmTitle").value=v.title; $("#vmMin").value=v.min||"";
   segPick($("#vmInt"), vmInt, "i");
   $("#vmFav").textContent = v.fav ? "★ 從最愛移除" : "☆ 加入最愛";
   const d=$("#vmDel"); delete d.dataset.c; d.textContent="刪除這部影片";
@@ -857,7 +837,8 @@ $("#vmInt").querySelectorAll("button").forEach(b=>b.onclick=()=>{ vmInt=b.datase
 $("#vmSave").onclick=()=>{
   const v=S.videos.find(x=>x.id===vmId); if(!v) return;
   const m=parseInt($("#vmMin").value,10);
-  Object.assign(v,{title:$("#vmTitle").value.trim()||v.title, type:$("#vmType").value, int:vmInt, min:m>0?m:null, edited:true});
+  if(!Number.isInteger(m) || m<10){ toast("影片長度至少 10 分鐘"); return; }
+  Object.assign(v,{title:$("#vmTitle").value.trim()||v.title, int:vmInt, min:m, edited:true});
   save(); cloudDirty=true; $("#vidModal").classList.remove("on"); renderLib(); toast("已儲存");
 };
 $("#vmFav").onclick=()=>{ toggleFav(vmId); $("#vidModal").classList.remove("on"); };
@@ -991,7 +972,7 @@ window.onYouTubeIframeAPIReady = ()=>{ apiReady=true; if(pendingId) createPlayer
 
 let sessionStart=null, sessionVid=null;
 function openPlayer(id){
-  const v=S.videos.find(x=>x.id===id); if(!v) return;
+  const v=S.videos.find(x=>x.id===id); if(!isWorkoutVideo(v)){ toast("這部影片不符合跟練條件"); return; }
   curId=id;
   document.querySelectorAll(".view").forEach(s=>s.classList.remove("on"));
   document.querySelector("nav").style.display="none";
@@ -1023,8 +1004,8 @@ function createPlayer(id){
         try{ e.target.setPlaybackRate(+S.speed||1); }catch(_){}
         const d=e.target.getDuration();
         const v=S.videos.find(x=>x.id===id);
-        if(v && d>0 && !v.min){ v.min=Math.round(d/60); save();
-          $("#pTags").insertAdjacentHTML("beforeend",`<span class="tag">${v.min} 分</span>`); }
+        if(v && d>0){ v.sec=d; v.min=Math.round(d/60); save();
+          if(d<600){ closePlayer(); go("lib"); toast("影片不足 10 分鐘，已從影片庫隱藏"); return; } }
         if(start>10) toast(`從上次的 ${Math.floor(start/60)}:${pad(start%60)} 繼續`);
       },
       onStateChange:e=>{
@@ -1273,13 +1254,19 @@ function openModal(id){ $(id).classList.add("on"); }
 document.querySelectorAll(".modal").forEach(m=>{
   m.addEventListener("click",e=>{ if(e.target===m || e.target.closest("[data-close]")) m.classList.remove("on"); });
 });
-$("#addBtn").onclick=()=>{ ["#aUrl","#aTitle","#aMin"].forEach(s=>$(s).value=""); openModal("#addModal"); };
+$("#addBtn").onclick=()=>{ ["#aUrl","#aTitle","#aMin"].forEach(s=>$(s).value=""); $("#aGame").checked=false; openModal("#addModal"); };
 $("#aSave").onclick=()=>{
   const id=parseId($("#aUrl").value); if(!id){ toast("網址看不懂，請貼 YouTube 影片網址"); return; }
-  if(S.videos.some(v=>v.id===id)){ toast("這部已經在影片庫裡了"); return; }
-  const min=parseInt($("#aMin").value,10);
-  S.videos.unshift({id, title:$("#aTitle").value.trim()||"新影片", type:$("#aType").value, int:$("#aInt").value, min:min>0?min:null, src:"mine"}); S.deleted=S.deleted.filter(x=>x!==id);
-  save(); $("#addModal").classList.remove("on"); renderLib(); toast("已新增");
+  const existing=S.videos.find(v=>v.id===id);
+  if(existing && isWorkoutVideo(existing)){ toast("這部已經在影片庫裡了"); return; }
+  const min=Number($("#aMin").value);
+  if(!$("#aGame").checked){ toast("請確認影片是 Switch 健身拳擊跟練"); return; }
+  if(!Number.isInteger(min) || min<10 || EXCLUDED_VIDEOS.has(id)){ toast("請選擇至少 10 分鐘的完整跟練影片"); return; }
+  const entry={id, title:$("#aTitle").value.trim()||"健身拳擊跟練", type:"daily", int:$("#aInt").value, min, src:"mine", gameConfirmed:true};
+  if(existing && existing.sec!=null && existing.sec<600){ toast("影片實際長度不足 10 分鐘"); return; }
+  if(existing) Object.assign(existing,entry); else S.videos.unshift(entry);
+  S.deleted=S.deleted.filter(x=>x!==id);
+  save(); cloudDirty=true; $("#addModal").classList.remove("on"); renderLib(); toast("已新增");
 };
 
 /* ---------- 備份 ---------- */
@@ -1297,7 +1284,7 @@ $("#bkGo").onclick=()=>{
   if(bkMode==="imp"){
     try{ const d=JSON.parse($("#bkText").value); if(!Array.isArray(d.videos)||!Array.isArray(d.logs)) throw 0;
       const cloud=S.cloud; delete d.exportedAt; S={...S, ...d, cloud, pos:S.pos||{}}; if(!Array.isArray(S.deleted)) S.deleted=[];
-      save(); toast("還原完成"); recId=null; go(curView); }
+      migrateLib(); toast("還原完成"); recId=null; go(curView); }
     catch(e){ toast("格式不對，還原失敗"); return; }
   }
   $("#bkModal").classList.remove("on");
@@ -1368,7 +1355,7 @@ $("#cloudLoad").onclick=async function(){
   try{
     const j=await cloudCall("load"); const d=j.data;
     if(!d || !Array.isArray(d.logs) || !Array.isArray(d.videos)) throw new Error("備份內容格式不對");
-    const cloud=S.cloud; S={...S, ...d, cloud, pos:S.pos||{}}; save();
+    const cloud=S.cloud; S={...S, ...d, cloud, pos:S.pos||{}}; migrateLib();
     toast(`已還原 ${fmtTime(j.saved)} 的備份`); recId=null; go(curView);
   }catch(e){ toast("還原失敗："+e.message); }
   this.textContent="從雲端還原";
@@ -1385,19 +1372,25 @@ async function syncNewVideos(){
     const d = await r.json(); if(!Array.isArray(d.videos)) return;
     { const seen=new Set(); S.videos=S.videos.filter(v=>v&&v.id&&!seen.has(v.id)&&seen.add(v.id)); }
     const have = new Set(S.videos.map(v=>v.id)); let n=0;
-    const remote = Object.fromEntries(d.videos.filter(v=>v&&v.id).map(v=>[v.id,v]));
+    const remote = Object.fromEntries(d.videos.filter(isWorkoutVideo).map(v=>[v.id,v]));
     const played = new Set(S.logs.map(l=>l.id));
     // 自動加入的影片（有 added 欄位）：清單裡已經沒有、沒打過、沒收藏、沒改過的就拿掉，避免越積越多
     S.videos = S.videos.filter(v=> !v.added || remote[v.id] || played.has(v.id) || v.fav || v.edited || v.src==="mine");
     // 還在清單裡的：更新整理過的標題、長度、類型（自己改過的不動）
-    S.videos.forEach(v=>{ const r=remote[v.id]; if(!r || !v.added || v.edited) return;
-      v.title=r.title; if(r.orig) v.orig=r.orig; if(r.type) v.type=r.type; if(r.min && !v.min) v.min=r.min; v.channel=r.channel||v.channel; });
-    d.videos.forEach(v=>{ if(v && v.id && !have.has(v.id) && !S.deleted.includes(v.id)){ S.videos.push({...v, isNew:true}); n++; } });
+    S.videos.forEach(v=>{ const r=remote[v.id]; if(!r) return;
+      if(r.sec!=null){ v.sec=r.sec; v.min=r.min; }
+      if(v.src!=="mine"){ v.src=r.src; if(r.orig) v.orig=r.orig; }
+      if(!v.added || v.edited) return;
+      v.title=r.title; if(r.type) v.type=r.type; if(r.min && !v.min) v.min=r.min; v.channel=r.channel||v.channel; });
+    Object.values(remote).forEach(v=>{ if(!have.has(v.id) && !S.deleted.includes(v.id)){ S.videos.push({...v, isNew:true}); n++; } });
     // 超過 14 天的新影片就不再標 NEW
     const cut = new Date(); cut.setDate(cut.getDate()-14); const ck = dkey(cut);
     S.videos.forEach(v=>{ if(v.isNew && (v.added||v.published||"9") < ck) v.isNew=false; });
     S.newUpdated = d.updated||""; save();
-    if(n){ toast(`影片庫新增 ${n} 部新影片 🆕`); if(curView==="lib") renderLib(); else { recId=null; renderHome(); } }
+    if(n) toast(`影片庫新增 ${n} 部新影片 🆕`);
+    if($("#playerView").style.display!=="block"){
+      if(curView==="lib") renderLib(); else if(curView==="home"){ recId=null; renderHome(); }
+    }
   }catch(e){}
 }
 
@@ -1413,7 +1406,7 @@ setTimeout(syncNewVideos, 2600);
 })();
 
 /* ---------- PWA ---------- */
-const APP_VERSION = "2026.11.13-1";
+const APP_VERSION = "2026.12.21-1";
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
     // 每次回到 App 都檢查有沒有新版

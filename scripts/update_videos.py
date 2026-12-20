@@ -3,8 +3,8 @@
 
 做法（不需要 API 金鑰）：
 1. 從 SEED_VIDEOS（已知好用的影片）找出它們的頻道 ID，存在 data/channels.json 快取
-2. 讀每個頻道的公開 RSS（最新 15 部），只留標題跟拳擊有關的影片
-3. 依標題自動判斷「健身拳擊遊戲 / 教練跟練」與強度
+2. 讀每個頻道的公開 RSS（最新 15 部），只留 Switch 健身拳擊系列的完整跟練影片
+3. 依標題判斷遊戲跟練與強度，確認片長至少 10 分鐘
 4. 寫入 videos-new.json，App 打開時會自動合併
 
 若設定了 repo secret YOUTUBE_API_KEY，會額外用 YouTube 搜尋找最近 30 天的新影片。
@@ -19,7 +19,7 @@ CH_CACHE = os.path.join(ROOT, "data", "channels.json")
 KEEP_DAYS = 120          # 清單只保留最近幾天上傳的影片
 MAX_ITEMS = 60
 MAX_PER_CHANNEL = 8      # 每個頻道最多保留幾部，避免每天上傳的頻道洗版
-MIN_SECONDS = 300        # 5 分鐘以下（多半是 Shorts、片段）不收
+MIN_SECONDS = 600        # 未確認滿 10 分鐘的影片不收
 MAX_LEN_FETCH = 60       # 每次最多去抓幾部影片的長度
 
 # 用這些影片找出要追蹤的頻道（每個頻道放一部即可）
@@ -31,21 +31,13 @@ SEED_VIDEOS = [
     "3QX2b0-GF90",  # 中文 每日運動
     "E9mxCo5iD7k",  # 中文 運動記錄
     "-FaPnAVQwaw",  # Fitness Boxing 2 減重日記
-    "c2Nw2h-GDd0",  # May 有氧拳擊
-    "YpKHrsChCKw",  # WG Online
-    "0IaQAaI0aos",  # 10 分鐘拳擊有氧
-    "7PCYxd3uhVY",  # Nate Bower 空拳
-    "grq7zfaAWLA",  # 20 分鐘空拳跟練
-    "MC7niyr0rxo",  # 拳擊 Tabata
-    "P475CpooIdE",  # 拳擊 HIIT
-    "s_CsbU4yrmo",  # 客家電視 停動停動好健康
-    "gbFyNmmYASQ",  # 古月拳館
 ]
 
-BOX_KW = re.compile(r"box|ボクシング|ボクササイズ|拳擊|拳击|拳|shadow ?boxing|kickbox|fit ?boxing|フィットボクシング|복싱", re.I)
-GAME_KW = re.compile(r"fit(ness)? ?boxing|フィットボクシング|健身拳擊|피트니스 ?복싱|fitboxing", re.I)
+GAME_KW = re.compile(r"fitness\s*boxing|fit\s*boxing|フィット\s*ボクシング|健身拳[擊击]|피트니스\s*복싱", re.I)
+WORKOUT_KW = re.compile(r"daily|workout|exercise|training|follow\s*along|gameplay|playthrough|デイリー|エクササイズ|ミクササイズ|トレーニング|運動|訓練|训练|跟練|跟练|遊玩|遊戲|プレイ|플레이|운동|트레이닝|每天|每日", re.I)
 SKIP_KW = re.compile(r"#shorts|#memes?\b|開箱|unbox|review|評測|trailer|預告|\bCM\b|outfit|服裝|信賴度|比賽|fight night|highlights?|\bvs\b|ネタバレ|アチーブメント|配信|I Tried|challenge —|exit strategy|#boxingcombos?|#cotw|免費？", re.I)
-TUTORIAL_KW = re.compile(r"怎麼打|教學|技巧|錯誤|tutorial|how to|learn", re.I)
+TUTORIAL_KW = re.compile(r"怎麼打|教學|教学|技巧|錯誤|tutorial|how to|learn|解説|解説動画|攻略", re.I)
+STRETCH_KW = re.compile(r"stretch|伸展|ストレッチ|暖身|warm.up|cool.down", re.I)
 
 # 健身拳擊教練（片假名 → 英文名）
 TRAINERS = {"ヒロ": "Hiro", "ベルナルド": "Bernardo", "リン": "Lin", "エヴァン": "Evan", "エバン": "Evan", "ローラ": "Laura",
@@ -137,8 +129,9 @@ def video_seconds(video_id):
                                      headers={**UA, "Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=20) as r:
             j = json.loads(r.read().decode("utf-8", "replace"))
-        sec = int((j.get("videoDetails") or {}).get("lengthSeconds") or 0)
-        if sec:
+        details = j.get("videoDetails") or {}
+        sec = int(details.get("lengthSeconds") or 0)
+        if details.get("videoId") == video_id and sec:
             return sec
         if not DIAG["printed"]:
             print("  player API 沒有長度：", (j.get("playabilityStatus") or {}).get("status"), (j.get("playabilityStatus") or {}).get("reason"))
@@ -146,10 +139,16 @@ def video_seconds(video_id):
         if not DIAG["printed"]:
             print("  player API 失敗：", ex)
     html = get(f"https://www.youtube.com/watch?v={video_id}&hl=zh-TW")
-    m = re.search(r'\\?"lengthSeconds\\?":\\?"(\d+)', html) or re.search(r'"approxDurationMs":"(\d+)"', html)
-    if m:
-        v = int(m.group(1))
-        return v // 1000 if "approxDurationMs" in m.group(0) else v
+    # 影片頁中的推薦影片也可能含 lengthSeconds；只接受目前影片的 player response。
+    response = re.search(r"\bytInitialPlayerResponse\s*=\s*", html)
+    if response:
+        try:
+            details = json.JSONDecoder().raw_decode(html[response.end():])[0].get("videoDetails") or {}
+            sec = int(details.get("lengthSeconds") or 0)
+            if details.get("videoId") == video_id and sec:
+                return sec
+        except (ValueError, AttributeError):
+            pass
     m = re.search(r'itemprop="duration" content="(PT[^"]+)"', html)
     if m:
         return iso_dur(m.group(1))
@@ -199,11 +198,11 @@ def from_rss(channel_id):
 
 def from_api(key):
     after = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    queries = ["健身拳擊 每日", "Fitness Boxing daily workout", "フィットボクシング デイリー", "拳擊有氧 跟練", "boxing workout follow along"]
+    queries = ["健身拳擊 每日", "Fitness Boxing daily workout", "フィットボクシング デイリー", "Fitness Boxing Fist of the North Star workout", "Fitness Boxing feat Hatsune Miku workout"]
     out = []
     for q in queries:
         params = urllib.parse.urlencode({"part": "snippet", "q": q, "type": "video", "videoEmbeddable": "true",
-                                         "videoDuration": "medium", "order": "date", "publishedAfter": after,
+                                         "order": "date", "publishedAfter": after,
                                          "maxResults": 15, "key": key})
         data = json.loads(get("https://www.googleapis.com/youtube/v3/search?" + params))
         for it in data.get("items", []):
@@ -214,7 +213,7 @@ def from_api(key):
 
 
 def main():
-    channels = load_json(CH_CACHE, {})
+    channels = {vid: cid for vid, cid in load_json(CH_CACHE, {}).items() if vid in SEED_VIDEOS}
     for vid in SEED_VIDEOS:
         if vid in channels:
             continue
@@ -248,24 +247,24 @@ def main():
     cutoff = (datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
     today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
     pool = {}
-    # 舊清單也重新整理一次（標題、分類、過濾規則改過時會套用）
-    for v in list(old.values()) + found:
+    # 新資料優先，舊清單保留已確認片長的影片。
+    for v in found + list(old.values()):
         vid = v.get("id")
         if not vid or vid in pool:
             continue
-        orig = v.get("orig") or v["title"]
+        orig = unicodedata.normalize("NFKC", v.get("orig") or v["title"])
         desc = v.get("desc", "")
-        if v not in found and vid in old:
-            desc = ""
-        if not BOX_KW.search(orig + " " + desc) and vid not in old:
+        if not GAME_KW.search(orig) or not WORKOUT_KW.search(orig) or SKIP_KW.search(orig):
             continue
-        if SKIP_KW.search(orig):
-            continue
-        src, intensity, vtype, minutes = classify(orig, desc)
+        _, intensity, vtype, minutes = classify(orig, desc)
         title, t2 = nice_title(orig)
+        # 跟練需要拳擊訓練本身，排除獨立伸展、操作教學與遊戲評論。
+        if (vtype != "daily" or t2 == "stretch"
+                or (STRETCH_KW.search(orig) and not re.search(r"daily|workout|每日|訓練|训练|デイリー|トレーニング", orig, re.I))):
+            continue
         prev = old.get(vid, {})
-        pool[vid] = {"id": vid, "title": title, "orig": orig[:100], "type": t2 or vtype, "int": intensity,
-                     "min": prev.get("min") or minutes, "src": src, "channel": v.get("channel", ""),
+        pool[vid] = {"id": vid, "title": title, "orig": orig, "type": t2 or vtype, "int": intensity,
+                     "min": prev.get("min") or minutes, "src": "game", "channel": v.get("channel", ""),
                      "published": v.get("published", ""), "added": prev.get("added", today)}
         if "sec" in prev:
             pool[vid]["sec"] = prev["sec"]
@@ -273,7 +272,7 @@ def main():
     vids = [v for v in pool.values() if (v.get("published") or v.get("added", "")) >= cutoff]
     vids.sort(key=lambda v: v.get("published", ""), reverse=True)
 
-    # 抓影片長度：補上分鐘數，並排除 5 分鐘以下的短片
+    # 抓影片實際長度：不足 10 分鐘及無法確認長度的影片先不發布
     need = [v for v in vids if "sec" not in v]
     secs = {}
     if key and need:
@@ -295,7 +294,7 @@ def main():
             v["sec"] = sec
             v["min"] = max(1, round(sec / 60))
     print(f"長度：{sum(1 for v in vids if 'sec' in v)} / {len(vids)} 部已知")
-    vids = [v for v in vids if not v.get("sec") or v["sec"] >= MIN_SECONDS]
+    vids = [v for v in vids if v.get("sec", 0) >= MIN_SECONDS]
 
     per = {}
     keep = []
