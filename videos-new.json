@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-19 08:55",
+ "updated": "2026-12-20 08:03",
  "videos": [
+  {
+   "id": "4rYqMrMAsJg",
+   "title": "健身拳擊3 每日訓練 12/19（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月19日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-19",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "iG31de7N0zc",
+   "title": "健身拳擊×初音未來 伸展 12/19",
+   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月19日のミクササイズ【 @tnkknkk_ch 】",
+   "type": "stretch",
+   "int": "light",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-19",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "bvQm4RdNlEA",
+   "title": "健身拳擊×初音未來〈愛Dee〉第 913 天",
+   "orig": "【フィットボクシング feat. 初音ミク/愛Dee/♪Cotori・Mitchie M feat. 初音ミク＆巡音ルカ】913日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-19",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "NnFruM-jc5Y",
+   "title": "健身拳擊3 每日訓練 第 1202 天（Bernardo 教練）",
+   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,202日目のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": null,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-19",
+   "added": "2026-12-20"
+  },
+  {
+   "id": "-gn6ISFDR4c",
+   "title": "24-Min CHEST WORKOUT at Home with Dumbbells + Boxing | Day 1",
+   "orig": "24-Min CHEST WORKOUT at Home with Dumbbells + Boxing | Day 19 - Holiday Fitness Challenge",
+   "type": "daily",
+   "int": "normal",
+   "min": 24,
+   "src": "coach",
+   "channel": "Boxing Ready",
+   "published": "2026-12-19",
+   "added": "2026-12-20"
+  },
   {
    "id": "Rxi4RyIVr9A",
    "title": "健身拳擊3 每日訓練 12/18（クロガネ 教練）",
@@ -62,42 +122,6 @@
    "added": "2026-12-19"
   },
   {
-   "id": "79lMj_PWKss",
-   "title": "健身拳擊×初音未來 伸展 12/17",
-   "orig": "【フィットボクシング feat. 初音ミク/ストレッチ】2026年12月17日のミクササイズ【 @tnkknkk_ch 】",
-   "type": "stretch",
-   "int": "light",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-17",
-   "added": "2026-12-18"
-  },
-  {
-   "id": "RnIzwTE3OHU",
-   "title": "健身拳擊3 每日訓練 12/17（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月17日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-17",
-   "added": "2026-12-18"
-  },
-  {
-   "id": "NuSGZUy2JhM",
-   "title": "健身拳擊3 每日訓練 第 1200 天（Bernardo 教練）",
-   "orig": "【フィットボクシング3/ベルナルド(CV.大塚明夫)】1,200日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-17",
-   "added": "2026-12-18"
-  },
-  {
    "id": "Ooo8Jsfd5zg",
    "title": "健身拳擊3 每日遊玩 第 241 回",
    "orig": "「ﾌｨｯﾄﾎﾞｸｼﾝｸﾞ3 -Your ﾊﾟｰｿﾅﾙﾄﾚｰﾅｰ-」をﾌﾟﾚｲします！第241回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플레이합니다! 제241회",
@@ -120,18 +144,6 @@
    "channel": "Boxing Ready",
    "published": "2026-12-17",
    "added": "2026-12-18"
-  },
-  {
-   "id": "3OmwrjdhJBc",
-   "title": "健身拳擊×初音未來〈8HIT〉第 911 天",
-   "orig": "【フィットボクシング feat. 初音ミク/8HIT/♪ワンダフル☆オポチュニティ！ feat. 鏡音リン＆鏡音レン】911日目のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": null,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-17",
-   "added": "2026-12-19"
   },
   {
    "id": "DARUNLQr3Ek",
@@ -230,18 +242,6 @@
    "added": "2026-12-12"
   },
   {
-   "id": "h7_dw5Igwn0",
-   "title": "24-Min Boxing & Mobility Workout - Back, Hips & Legs | Day 1",
-   "orig": "24-Min Boxing & Mobility Workout - Back, Hips & Legs | Day 11 - Holiday Fitness Challenge",
-   "type": "daily",
-   "int": "normal",
-   "min": 24,
-   "src": "coach",
-   "channel": "Boxing Ready",
-   "published": "2026-12-11",
-   "added": "2026-12-11"
-  },
-  {
    "id": "BVhR_b3X0wM",
    "title": "Full-Body HIIT at Home | Simple Combos, Serious Sweat",
    "orig": "Full-Body HIIT at Home | Simple Combos, Serious Sweat",
@@ -319,11 +319,12 @@
    "orig": "10分鐘爆汗拳擊有氧｜全身燃脂運動，居家跟練超過癮！｜WG Online",
    "type": "daily",
    "int": "hard",
-   "min": 10,
+   "min": 11,
    "src": "coach",
    "channel": "World Gym Taiwan",
    "published": "2026-12-02",
-   "added": "2026-12-03"
+   "added": "2026-12-03",
+   "sec": 641
   },
   {
    "id": "q86rMwHQljU",
