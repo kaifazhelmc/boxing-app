@@ -475,7 +475,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   <div class="sub" id="weightModalHint" style="margin-top:8px">每日保留一筆體重，可補登過去的日期。</div>
   <button class="primary bigdone" style="margin-top:16px" id="weightSave">儲存體重</button>
   <button class="bigdone" style="margin-top:8px" id="weightWriteHealth">❤️ 儲存並寫入健康 App</button>
-  <div class="sub" style="margin-top:6px">寫入健康需要 iPhone 捷徑。<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md#體重同步" target="_blank" rel="noopener">設定教學</a></div>
+  <div class="sub" style="margin-top:6px">第一次使用？<a href="./shortcuts/拳擊跟練-寫入體重.shortcut" download="拳擊跟練-寫入體重.shortcut">下載寫入體重捷徑</a>，在 iPhone 開啟並加入捷徑。</div>
   <button class="ghost bigdone" id="weightDelete" style="display:none;margin-top:8px;color:var(--accent)">刪除這天的紀錄</button>
 </div></div>
 
@@ -494,7 +494,11 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     <button class="primary bigdone" style="margin-top:10px" id="weightImportNew">匯入新日期</button>
     <button class="bigdone" style="display:none;margin-top:8px" id="weightImportReplace">以健康體重更新不同的日期</button>
   </div>
-  <div class="sub" style="margin-top:12px">第一次使用請先建立「拳擊跟練-讀取體重」與「拳擊跟練-寫入體重」捷徑並授權體重存取。<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md#體重同步" target="_blank" rel="noopener">設定教學</a></div>
+  <div class="card" style="margin-top:12px">
+    <b>第一次使用：安裝捷徑</b>
+    <div class="row" style="margin-top:8px"><a class="btn" href="./shortcuts/拳擊跟練-讀取體重.shortcut" download="拳擊跟練-讀取體重.shortcut">⬇ 讀取體重</a><a class="btn" href="./shortcuts/拳擊跟練-寫入體重.shortcut" download="拳擊跟練-寫入體重.shortcut">⬇ 寫入體重</a></div>
+    <div class="sub" style="margin-top:8px">下載後從 iPhone 的「檔案」開啟，按「加入捷徑」。首次執行請允許體重的讀寫權限。<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md#體重同步" target="_blank" rel="noopener">設定教學</a></div>
+  </div>
 </div></div>
 
 <!-- 新增影片 -->
@@ -831,9 +835,13 @@ function parseHealthWeights(text){
   const rows=new Map(); let rejected=0;
   for(const line of lines){
     if(!line.trim()) continue;
-    const match=line.trim().match(/^(\d{4}-\d{2}-\d{2})\s*\|\s*(\d+(?:[.,]\d+)?)\s*(?:kg|公斤)?$/i);
-    if(!match || !validWeightDate(match[1]) || !validWeight(match[2].replace(",","."))){ rejected++; continue; }
-    if(!rows.has(match[1])) rows.set(match[1],{date:match[1],kg:weightKg(match[2].replace(",","."))});
+    const match=line.trim().match(/^(\d{4}-\d{2}-\d{2})\s*\|\s*(\d+(?:[.,]\d+)?)\s*(kg|公斤|千克|kilograms?|lb|lbs|pounds?|磅|st|stones?|英石)?$/i);
+    if(!match || !validWeightDate(match[1])){ rejected++; continue; }
+    const unit=(match[3]||"kg").toLowerCase();
+    const factor=/^(lb|lbs|pounds?|磅)$/.test(unit)?0.45359237:/^(st|stones?|英石)$/.test(unit)?6.35029318:1;
+    const kg=Number(match[2].replace(",","."))*factor;
+    if(!validWeight(kg)){ rejected++; continue; }
+    if(!rows.has(match[1])) rows.set(match[1],{date:match[1],kg:weightKg(kg)});
   }
   return {rows:[...rows.values()].sort((a,b)=>a.date.localeCompare(b.date)),rejected};
 }
@@ -1658,7 +1666,7 @@ setTimeout(syncNewVideos, 2600);
 })();
 
 /* ---------- PWA ---------- */
-const APP_VERSION = "2026.12.22-1";
+const APP_VERSION = "2026.12.22-2";
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
     // 每次回到 App 都檢查有沒有新版
