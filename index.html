@@ -290,7 +290,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
 
   <div class="card" style="margin-top:8px" id="weightHome">
     <div class="row between"><div><div class="sub" id="weightTodayLabel">今日體重</div><div class="weight-value" id="weightTodayValue">—</div></div><button class="primary" id="weightQuick">＋ 登記體重</button></div>
-    <div class="row between" style="margin-top:7px"><span class="sub" id="weightHomeHint"></span><button class="ghost" id="weightHistoryBtn" style="padding:5px 8px">體重趨勢 ›</button></div>
+    <div class="row between" style="margin-top:7px"><span class="sub" id="weightHomeHint"></span><div class="row" style="gap:4px"><button class="ghost" id="weightHealthBtn" style="padding:5px 8px">健康同步</button><button class="ghost" id="weightHistoryBtn" style="padding:5px 8px">體重趨勢 ›</button></div></div>
   </div>
 
   <h2>本週紀錄</h2>
@@ -346,6 +346,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   <h2 id="weightHeading">體重紀錄</h2>
   <div class="card">
     <div class="row between"><div><span class="sub">最新體重</span><div class="weight-value" id="weightLatest">—</div></div><button class="primary" id="weightAdd">＋ 登記／補登</button></div>
+    <button class="ghost" style="margin-top:10px" id="weightHealthHist">❤️ 與健康 App 同步</button>
     <div class="weight-summary">
       <div class="weight-stat"><span class="sub">近 7 天變化</span><b id="weightChange7">—</b></div>
       <div class="weight-stat"><span class="sub">近 30 天變化</span><b id="weightChange30">—</b></div>
@@ -382,6 +383,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     <label style="margin-top:0">最新體重（公斤，用來估算熱量）</label>
     <input id="hkWeight" type="number" min="30" max="250" step="0.1" inputmode="decimal" placeholder="例如 75">
     <div class="sub" style="margin-top:4px">更新這裡的體重也會登記到今日體重紀錄。</div>
+    <button class="ghost" style="margin-top:8px" id="weightHealthSet">❤️ 同步健康 App 體重</button>
     <label>熱量來源</label>
     <div class="seg" id="hkMode">
       <button data-m="watch">⌚ Apple Watch</button><button data-m="est">公式估算</button>
@@ -389,7 +391,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     <div class="sub" id="hkModeHint" style="margin-top:8px"></div>
     <label>本週 / 本月消耗</label>
     <div id="hkSum" style="font-weight:700"></div>
-    <div class="sub" style="margin-top:10px">需要先在「捷徑」App 建立兩個捷徑，<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md" target="_blank" rel="noopener">設定教學</a>。
+    <div class="sub" style="margin-top:10px">需要先在「捷徑」App 建立所需的捷徑，<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md" target="_blank" rel="noopener">設定教學</a>。
       <br>打完後忘了讀手錶也沒關係，可以用下面的按鈕補登到最近一筆紀錄。</div>
     <div class="row" style="margin-top:10px"><button id="hkLastBtn">⌚ 補登最近一筆</button></div>
   </div>
@@ -472,7 +474,27 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   <label for="weightKg">體重（公斤）</label><input id="weightKg" type="number" min="30" max="250" step="0.1" inputmode="decimal" placeholder="例如 75.2">
   <div class="sub" id="weightModalHint" style="margin-top:8px">每日保留一筆體重，可補登過去的日期。</div>
   <button class="primary bigdone" style="margin-top:16px" id="weightSave">儲存體重</button>
+  <button class="bigdone" style="margin-top:8px" id="weightWriteHealth">❤️ 儲存並寫入健康 App</button>
+  <div class="sub" style="margin-top:6px">寫入健康需要 iPhone 捷徑。<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md#體重同步" target="_blank" rel="noopener">設定教學</a></div>
   <button class="ghost bigdone" id="weightDelete" style="display:none;margin-top:8px;color:var(--accent)">刪除這天的紀錄</button>
+</div></div>
+
+<!-- 健康體重同步 -->
+<div class="modal" id="weightSyncModal"><div class="sheet">
+  <div class="row between"><b>健康 App 體重同步</b><button class="ghost" data-close aria-label="關閉">✕</button></div>
+  <div class="sub" style="margin-top:8px">透過 iPhone 捷徑讀取體重。每天有多筆時，使用當天最新一筆。</div>
+  <button class="primary bigdone" style="margin-top:14px" id="weightReadHealth">❤️ 讀取健康 App 體重</button>
+  <button class="bigdone" style="margin-top:8px" id="weightPasteHealth">📋 貼上讀取結果</button>
+  <label for="weightSyncText">捷徑結果（也可以手動貼上）</label>
+  <textarea id="weightSyncText" placeholder="BOXWEIGHT&#10;2026-12-21|75.2" style="min-height:86px" autocomplete="off" spellcheck="false"></textarea>
+  <button class="ghost bigdone" style="margin-top:8px" id="weightPreviewHealth">預覽匯入</button>
+  <div id="weightImportPreview" class="card" style="display:none;margin-top:12px">
+    <div id="weightImportSummary" class="sub"></div>
+    <div id="weightImportConflicts" class="sub" style="margin-top:8px"></div>
+    <button class="primary bigdone" style="margin-top:10px" id="weightImportNew">匯入新日期</button>
+    <button class="bigdone" style="display:none;margin-top:8px" id="weightImportReplace">以健康體重更新不同的日期</button>
+  </div>
+  <div class="sub" style="margin-top:12px">第一次使用請先建立「拳擊跟練-讀取體重」與「拳擊跟練-寫入體重」捷徑並授權體重存取。<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md#體重同步" target="_blank" rel="noopener">設定教學</a></div>
 </div></div>
 
 <!-- 新增影片 -->
@@ -782,12 +804,15 @@ $("#weightQuick").onclick=()=>openWeightModal();
 $("#weightAdd").onclick=()=>openWeightModal();
 $("#weightHistoryBtn").onclick=()=>{ go("hist"); $("#weightHeading").scrollIntoView({behavior:"smooth"}); };
 $("#weightDate").addEventListener("change",loadWeightDate);
-$("#weightSave").onclick=()=>{
+function saveWeightForm(writeHealth=false){
   const date=$("#weightDate").value, kg=$("#weightKg").value;
   if(!validWeightDate(date)){ toast("請選擇今天或過去的日期"); return; }
   if(!recordDailyWeight(date,kg)){ toast("體重請輸入 30–250 公斤"); return; }
   $("#weightModal").classList.remove("on"); refreshWeightPanels(); toast("體重已儲存"); cloudBackup(true);
-};
+  if(writeHealth) runShortcut(SC_WEIGHT_WRITE,`${date}|${weightKg(kg).toFixed(1)}`);
+}
+$("#weightSave").onclick=()=>saveWeightForm();
+$("#weightWriteHealth").onclick=()=>saveWeightForm(true);
 $("#weightDelete").onclick=function(){
   if(!this.dataset.confirm){ this.dataset.confirm="1"; this.textContent="再按一次確定刪除"; return; }
   if(removeDailyWeight($("#weightDate").value)){
@@ -796,6 +821,76 @@ $("#weightDelete").onclick=function(){
 };
 $("#weightRange").querySelectorAll("button").forEach(b=>b.onclick=()=>{ weightDays=+b.dataset.days; renderWeightHistory(); });
 $("#weightMore").onclick=()=>{ weightLimit+=14; renderWeightHistory(); };
+
+/* ---------- 健康 App 體重同步 ---------- */
+const SC_WEIGHT_READ="拳擊跟練-讀取體重", SC_WEIGHT_WRITE="拳擊跟練-寫入體重";
+let healthWeightImport=[];
+function parseHealthWeights(text){
+  const lines=String(text||"").replace(/^\uFEFF/,"").trim().split(/\r?\n/);
+  if(lines.shift()?.trim()!=="BOXWEIGHT") return null;
+  const rows=new Map(); let rejected=0;
+  for(const line of lines){
+    if(!line.trim()) continue;
+    const match=line.trim().match(/^(\d{4}-\d{2}-\d{2})\s*\|\s*(\d+(?:[.,]\d+)?)\s*(?:kg|公斤)?$/i);
+    if(!match || !validWeightDate(match[1]) || !validWeight(match[2].replace(",","."))){ rejected++; continue; }
+    if(!rows.has(match[1])) rows.set(match[1],{date:match[1],kg:weightKg(match[2].replace(",","."))});
+  }
+  return {rows:[...rows.values()].sort((a,b)=>a.date.localeCompare(b.date)),rejected};
+}
+function classifyHealthWeights(rows){
+  const local=new Map(S.weightLogs.map(v=>[v.date,v]));
+  const fresh=rows.filter(v=>!local.has(v.date));
+  const different=rows.filter(v=>local.has(v.date) && local.get(v.date).kg!==v.kg);
+  return {fresh,different,unchanged:rows.length-fresh.length-different.length,local};
+}
+function applyHealthWeights(rows,replace=false){
+  const {fresh,different,local}=classifyHealthWeights(rows);
+  const updates=replace?fresh.concat(different):fresh;
+  if(!updates.length) return 0;
+  if(!S.weightLogs.length && !("weightBaseline" in S.health)) S.health.weightBaseline=validWeight(S.health.weight)?weightKg(S.health.weight):null;
+  updates.forEach(v=>local.set(v.date,v));
+  S.weightLogs=[...local.values()]; normalizeWeightLogs(); save(); cloudDirty=true;
+  return updates.length;
+}
+function previewHealthWeights(){
+  const parsed=parseHealthWeights($("#weightSyncText").value);
+  healthWeightImport=[]; $("#weightImportPreview").style.display="none";
+  if(!parsed){ toast("剪貼簿沒有體重捷徑的 BOXWEIGHT 結果"); return; }
+  if(!parsed.rows.length){ toast("健康 App 內沒有可匯入的體重"); return; }
+  healthWeightImport=parsed.rows;
+  const {fresh,different,unchanged,local}=classifyHealthWeights(parsed.rows);
+  $("#weightImportSummary").textContent=`讀到 ${parsed.rows.length} 天・新增 ${fresh.length} 筆・相同 ${unchanged} 筆・不同 ${different.length} 筆`+(parsed.rejected?`・略過 ${parsed.rejected} 筆無效資料`:"");
+  const conflictText=different.slice(0,5).map(v=>`${v.date}：App ${local.get(v.date).kg.toFixed(1)} kg／健康 ${v.kg.toFixed(1)} kg`);
+  if(different.length>5) conflictText.push(`另有 ${different.length-5} 筆不同`);
+  $("#weightImportConflicts").textContent=conflictText.join("\n");
+  $("#weightImportConflicts").style.whiteSpace="pre-line";
+  $("#weightImportNew").style.display=fresh.length?"inline-flex":"none";
+  $("#weightImportReplace").style.display=different.length?"inline-flex":"none";
+  $("#weightImportReplace").textContent=fresh.length?`匯入並更新 ${different.length} 筆不同體重`:`以健康體重更新 ${different.length} 筆`;
+  $("#weightImportPreview").style.display="block";
+  if(!fresh.length && !different.length) toast("體重紀錄已一致");
+}
+function openWeightSync(){
+  healthWeightImport=[]; $("#weightSyncText").value=""; $("#weightImportPreview").style.display="none";
+  openModal("#weightSyncModal");
+}
+function finishHealthImport(replace){
+  const count=applyHealthWeights(healthWeightImport,replace);
+  $("#weightSyncModal").classList.remove("on"); $("#weightSyncText").value=""; healthWeightImport=[];
+  refreshWeightPanels(); toast(count?`已同步 ${count} 天體重`:"沒有需要新增的體重");
+  if(count) cloudBackup(true);
+}
+["#weightHealthBtn","#weightHealthHist","#weightHealthSet"].forEach(id=>$(id).onclick=openWeightSync);
+$("#weightReadHealth").onclick=()=>runShortcut(SC_WEIGHT_READ,"");
+$("#weightPasteHealth").onclick=async()=>{
+  try{ $("#weightSyncText").value=await navigator.clipboard.readText(); previewHealthWeights(); }
+  catch(e){ $("#weightSyncText").focus(); toast("請長按文字框貼上捷徑結果"); }
+};
+$("#weightSyncText").addEventListener("input",()=>{ healthWeightImport=[]; $("#weightImportPreview").style.display="none"; });
+$("#weightPreviewHealth").onclick=previewHealthWeights;
+$("#weightImportNew").onclick=()=>finishHealthImport(false);
+$("#weightImportReplace").onclick=()=>finishHealthImport(true);
+
 
 const thumb = id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1563,7 +1658,7 @@ setTimeout(syncNewVideos, 2600);
 })();
 
 /* ---------- PWA ---------- */
-const APP_VERSION = "2026.12.21-3";
+const APP_VERSION = "2026.12.22-1";
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
     // 每次回到 App 都檢查有沒有新版
