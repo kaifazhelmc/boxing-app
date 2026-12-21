@@ -111,6 +111,12 @@ textarea{min-height:110px;font-size:16px;font-family:ui-monospace,Menlo,monospac
 .log{font-size:13px}
 .log div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
 .empty{color:var(--sub);text-align:center;padding:24px 0;font-size:14px}
+.weight-value{font-size:26px;font-weight:800;line-height:1.2}.weight-value small{font-size:13px;color:var(--sub);font-weight:400;margin-left:4px}
+.weight-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.weight-stat{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2)}
+.weight-stat b{display:block;font-size:20px;margin-top:3px}.weight-chart{width:100%;height:auto;display:block;color:var(--sub)}
+.weight-row{width:100%;justify-content:space-between;padding:10px 0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left}
+.weight-row:last-child{border-bottom:0}.weight-row strong{font-size:15px}.weight-row span{color:var(--sub)}
 a{color:var(--accent2)}
 
 /* ===== 進場動畫 ===== */
@@ -282,6 +288,11 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
 
   <div class="hero" id="hero" style="margin-top:14px"></div>
 
+  <div class="card" style="margin-top:8px" id="weightHome">
+    <div class="row between"><div><div class="sub" id="weightTodayLabel">今日體重</div><div class="weight-value" id="weightTodayValue">—</div></div><button class="primary" id="weightQuick">＋ 登記體重</button></div>
+    <div class="row between" style="margin-top:7px"><span class="sub" id="weightHomeHint"></span><button class="ghost" id="weightHistoryBtn" style="padding:5px 8px">體重趨勢 ›</button></div>
+  </div>
+
   <h2>本週紀錄</h2>
   <div class="stats">
     <div class="stat"><b id="sWeek">0</b><div class="goalbar"><i id="sGoalBar" style="width:0"></i></div><span id="sWeekLbl">本週目標（天）</span></div>
@@ -332,6 +343,19 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     <div class="row between"><span class="sub">最近 12 週（每週打拳天數）</span><span class="sub" id="barsGoal"></span></div>
     <div class="bars" id="bars"></div>
   </div>
+  <h2 id="weightHeading">體重紀錄</h2>
+  <div class="card">
+    <div class="row between"><div><span class="sub">最新體重</span><div class="weight-value" id="weightLatest">—</div></div><button class="primary" id="weightAdd">＋ 登記／補登</button></div>
+    <div class="weight-summary">
+      <div class="weight-stat"><span class="sub">近 7 天變化</span><b id="weightChange7">—</b></div>
+      <div class="weight-stat"><span class="sub">近 30 天變化</span><b id="weightChange30">—</b></div>
+    </div>
+    <div class="seg segsm" id="weightRange"><button data-days="7">7 天</button><button data-days="30" class="on">30 天</button><button data-days="0">全部</button></div>
+    <div id="weightGraph" style="margin-top:12px"></div>
+    <div class="sub" style="margin:8px 0 4px">歷史紀錄（點一下可修改或刪除）</div>
+    <div id="weightList"></div>
+    <div class="row" style="justify-content:center;margin-top:8px"><button class="ghost" id="weightMore" style="display:none">顯示更早的紀錄</button></div>
+  </div>
   <h2>轉職圖鑑</h2>
   <div class="card" id="clsInfo"></div>
   <h2>每次訓練 <span class="sub" style="font-weight:400">點一下可以修改或刪除</span></h2>
@@ -355,8 +379,9 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
 
   <h2>健康與熱量</h2>
   <div class="card" id="hkCard">
-    <label style="margin-top:0">體重（公斤，用來估算熱量）</label>
-    <input id="hkWeight" type="number" inputmode="decimal" placeholder="例如 75">
+    <label style="margin-top:0">最新體重（公斤，用來估算熱量）</label>
+    <input id="hkWeight" type="number" min="30" max="250" step="0.1" inputmode="decimal" placeholder="例如 75">
+    <div class="sub" style="margin-top:4px">更新這裡的體重也會登記到今日體重紀錄。</div>
     <label>熱量來源</label>
     <div class="seg" id="hkMode">
       <button data-m="watch">⌚ Apple Watch</button><button data-m="est">公式估算</button>
@@ -381,11 +406,11 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
       <button id="cloudNow">立即備份</button>
       <button id="cloudLoad">從雲端還原</button>
     </div>
-    <div class="sub" style="margin-top:10px">設定好之後，每次按「完成」都會自動備份到你的 Google 雲端硬碟「拳擊跟練備份」資料夾，並保留最近 30 天的每日快照。
+    <div class="sub" style="margin-top:10px">設定好之後，每次完成訓練或變更體重紀錄都會自動備份到你的 Google 雲端硬碟「拳擊跟練備份」資料夾，並保留最近 30 天的每日快照。
       <a href="https://github.com/kaifazhelmc/boxing-app/blob/main/apps-script/README.md" target="_blank" rel="noopener">設定教學</a></div>
   </div>
   <h2>手動備份與還原</h2>
-  <div class="sub">資料平常存在這台裝置的瀏覽器裡。備份內容包含紀錄、影片庫、職業與轉職進度、設定。</div>
+  <div class="sub">資料平常存在這台裝置的瀏覽器裡。備份內容包含運動與體重紀錄、影片庫、職業與轉職進度、設定。</div>
   <div class="row" style="margin-top:10px">
     <button id="expBtn">複製備份資料</button>
     <button id="impBtn">貼上還原</button>
@@ -439,6 +464,16 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl">紀錄</span></button>
   <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">設定</span></button>
 </nav>
+
+<!-- 每日體重 -->
+<div class="modal" id="weightModal"><div class="sheet">
+  <div class="row between"><b>登記體重</b><button class="ghost" data-close aria-label="關閉">✕</button></div>
+  <label for="weightDate">日期</label><input type="date" id="weightDate">
+  <label for="weightKg">體重（公斤）</label><input id="weightKg" type="number" min="30" max="250" step="0.1" inputmode="decimal" placeholder="例如 75.2">
+  <div class="sub" id="weightModalHint" style="margin-top:8px">每日保留一筆體重，可補登過去的日期。</div>
+  <button class="primary bigdone" style="margin-top:16px" id="weightSave">儲存體重</button>
+  <button class="ghost bigdone" id="weightDelete" style="display:none;margin-top:8px;color:var(--accent)">刪除這天的紀錄</button>
+</div></div>
 
 <!-- 新增影片 -->
 <div class="modal" id="addModal"><div class="sheet">
@@ -559,7 +594,7 @@ const SRC_TXT = {game:"Switch 健身拳擊", mine:"自己加的"};
 const KEY = "boxingapp.v1";
 
 /* ---------- 儲存 ---------- */
-let S = {videos: DEFAULT_VIDEOS.map(v=>({...v})), logs: [], pos:{}, mood:"ok", speed:1, mirror:false, cls:null, name:"", tier:0, weekGoal:3};
+let S = {videos: DEFAULT_VIDEOS.map(v=>({...v})), logs: [], weightLogs: [], pos:{}, mood:"ok", speed:1, mirror:false, cls:null, name:"", tier:0, weekGoal:3};
 try{ const raw = localStorage.getItem(KEY); if(raw){ S = Object.assign(S, JSON.parse(raw)); } }catch(e){}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 // 影片庫更新：把新版預設影片補進舊資料（自己刪掉的不會再出現）
@@ -648,6 +683,120 @@ const $ = s=>document.querySelector(s);
 const pad = n=>String(n).padStart(2,"0");
 const dkey = d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const todayKey = ()=>dkey(new Date());
+
+/* ---------- 每日體重 ---------- */
+function validWeight(value){ return value!==null && value!=="" && Number.isFinite(Number(value)) && Number(value)>=30 && Number(value)<=250; }
+function weightKg(value){ return Math.round(Number(value)*10)/10; }
+function validWeightDate(date){
+  if(typeof date!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date>todayKey()) return false;
+  const day=new Date(date+"T00:00:00");
+  return Number.isFinite(day.getTime()) && dkey(day)===date;
+}
+function normalizeWeightLogs(){
+  const source=Array.isArray(S.weightLogs)?S.weightLogs:[];
+  const entries=new Map();
+  source.forEach(v=>{ if(v && validWeightDate(v.date) && validWeight(v.kg)) entries.set(v.date,{date:v.date,kg:weightKg(v.kg)}); });
+  S.weightLogs=[...entries.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  if(!S.health || typeof S.health!=="object") S.health={mode:"watch",weight:null};
+  const latest=S.weightLogs.at(-1);
+  if(latest) S.health.weight=latest.kg;
+}
+normalizeWeightLogs();
+function recordDailyWeight(date, value){
+  if(!validWeightDate(date) || !validWeight(value)) return false;
+  if(!S.weightLogs.length && !("weightBaseline" in S.health)) S.health.weightBaseline=validWeight(S.health.weight)?weightKg(S.health.weight):null;
+  S.weightLogs=S.weightLogs.filter(v=>v.date!==date);
+  S.weightLogs.push({date,kg:weightKg(value)});
+  normalizeWeightLogs(); save(); cloudDirty=true;
+  return true;
+}
+function removeDailyWeight(date){
+  if(!S.weightLogs.some(v=>v.date===date)) return false;
+  S.weightLogs=S.weightLogs.filter(v=>v.date!==date);
+  normalizeWeightLogs();
+  if(!S.weightLogs.length) S.health.weight=validWeight(S.health.weightBaseline)?S.health.weightBaseline:null;
+  save(); cloudDirty=true; return true;
+}
+function weightInRange(days){
+  if(!days) return S.weightLogs;
+  const start=new Date(); start.setDate(start.getDate()-(days-1));
+  const cutoff=dkey(start); return S.weightLogs.filter(v=>v.date>=cutoff);
+}
+function weightChange(days){
+  const rows=weightInRange(days);
+  if(rows.length<2) return "—";
+  const delta=weightKg(rows.at(-1).kg-rows[0].kg);
+  return `${delta>0?"+":""}${delta.toFixed(1)} kg`;
+}
+function weightValue(kg){ return `${Number(kg).toFixed(1)}<small>kg</small>`; }
+function renderWeightHome(){
+  const today=S.weightLogs.find(v=>v.date===todayKey()), latest=S.weightLogs.at(-1);
+  $("#weightTodayLabel").textContent=today?"今日體重":"今日體重尚未登記";
+  $("#weightTodayValue").innerHTML=today?weightValue(today.kg):latest?weightValue(latest.kg):"—";
+  $("#weightQuick").textContent=today?"修改體重":"＋ 登記體重";
+  $("#weightHomeHint").textContent=today?"今日已登記 ✓":latest?`上次紀錄 ${latest.date.replaceAll("-","/")}`:"每天登記一筆，追蹤體重變化";
+}
+let weightDays=30, weightLimit=14;
+function weightGraph(rows){
+  if(!rows.length) return '<div class="empty">這段時間尚無體重紀錄</div>';
+  if(rows.length===1) return '<div class="empty">已有 1 筆體重紀錄，再登記一天就能看到趨勢</div>';
+  const w=320,h=156,left=39,right=12,top=12,bottom=30;
+  const values=rows.map(v=>v.kg), low=Math.min(...values)-.2, high=Math.max(...values)+.2;
+  const start=Date.parse(rows[0].date+"T00:00:00Z"), end=Date.parse(rows.at(-1).date+"T00:00:00Z");
+  const x=v=>left+(Date.parse(v.date+"T00:00:00Z")-start)/(end-start)*(w-left-right);
+  const y=kg=>top+(high-kg)/(high-low)*(h-top-bottom);
+  const points=rows.map(v=>`${x(v).toFixed(2)},${y(v.kg).toFixed(2)}`);
+  const ticks=[high,(high+low)/2,low].map(kg=>`<line x1="${left}" y1="${y(kg)}" x2="${w-right}" y2="${y(kg)}" stroke="var(--line)"/><text x="${left-5}" y="${y(kg)+3}" text-anchor="end">${kg.toFixed(1)}</text>`).join("");
+  const dots=rows.length<=60?rows.map(v=>`<circle cx="${x(v)}" cy="${y(v.kg)}" r="3" fill="var(--accent2)"/>`).join(""):"";
+  return `<svg class="weight-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="體重趨勢（公斤）"><g font-size="10" fill="currentColor">${ticks}<text x="${left}" y="${h-8}">${rows[0].date.slice(5).replace("-","/")}</text><text x="${w-right}" y="${h-8}" text-anchor="end">${rows.at(-1).date.slice(5).replace("-","/")}</text></g><polyline points="${points.join(" ")}" fill="none" stroke="var(--accent2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
+}
+function renderWeightHistory(){
+  const latest=S.weightLogs.at(-1);
+  $("#weightLatest").innerHTML=latest?weightValue(latest.kg):"—";
+  $("#weightChange7").textContent=weightChange(7);
+  $("#weightChange30").textContent=weightChange(30);
+  document.querySelectorAll("#weightRange button").forEach(b=>b.classList.toggle("on",+b.dataset.days===weightDays));
+  $("#weightGraph").innerHTML=weightGraph(weightInRange(weightDays));
+  const recent=S.weightLogs.slice(-weightLimit).reverse();
+  $("#weightList").innerHTML=recent.length?recent.map(v=>`<button class="weight-row" data-date="${v.date}"><span>${v.date.replaceAll("-","/")}</span><strong>${v.kg.toFixed(1)} kg　›</strong></button>`).join(""):'<div class="empty">尚未登記體重</div>';
+  $("#weightList").querySelectorAll("[data-date]").forEach(b=>b.onclick=()=>openWeightModal(b.dataset.date));
+  $("#weightMore").style.display=S.weightLogs.length>weightLimit?"inline-flex":"none";
+}
+function refreshWeightPanels(){
+  renderWeightHome(); renderWeightHistory(); renderHkCard();
+}
+function loadWeightDate(){
+  const date=$("#weightDate").value, row=S.weightLogs.find(v=>v.date===date);
+  $("#weightKg").value=row?row.kg:"";
+  $("#weightKg").placeholder=validWeight(S.health.weight)?`上次 ${S.health.weight} kg`:"例如 75.2";
+  $("#weightDelete").style.display=row?"inline-flex":"none";
+  $("#weightDelete").textContent="刪除這天的紀錄";
+  delete $("#weightDelete").dataset.confirm;
+  $("#weightModalHint").textContent=row?"已有這天的紀錄，儲存會更新這筆體重。":"每日保留一筆體重，可補登過去的日期。";
+}
+function openWeightModal(date=todayKey()){
+  $("#weightDate").max=todayKey(); $("#weightDate").value=date;
+  loadWeightDate(); openModal("#weightModal");
+}
+$("#weightQuick").onclick=()=>openWeightModal();
+$("#weightAdd").onclick=()=>openWeightModal();
+$("#weightHistoryBtn").onclick=()=>{ go("hist"); $("#weightHeading").scrollIntoView({behavior:"smooth"}); };
+$("#weightDate").addEventListener("change",loadWeightDate);
+$("#weightSave").onclick=()=>{
+  const date=$("#weightDate").value, kg=$("#weightKg").value;
+  if(!validWeightDate(date)){ toast("請選擇今天或過去的日期"); return; }
+  if(!recordDailyWeight(date,kg)){ toast("體重請輸入 30–250 公斤"); return; }
+  $("#weightModal").classList.remove("on"); refreshWeightPanels(); toast("體重已儲存"); cloudBackup(true);
+};
+$("#weightDelete").onclick=function(){
+  if(!this.dataset.confirm){ this.dataset.confirm="1"; this.textContent="再按一次確定刪除"; return; }
+  if(removeDailyWeight($("#weightDate").value)){
+    $("#weightModal").classList.remove("on"); refreshWeightPanels(); toast("體重紀錄已刪除"); cloudBackup(true);
+  }
+};
+$("#weightRange").querySelectorAll("button").forEach(b=>b.onclick=()=>{ weightDays=+b.dataset.days; renderWeightHistory(); });
+$("#weightMore").onclick=()=>{ weightLimit+=14; renderWeightHistory(); };
+
 const thumb = id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),1800); }
@@ -680,7 +829,7 @@ function renderHero(animFrom){
   if(animFrom!=null) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const i=$("#hero .xpbar i"); if(i) i.style.width=info.pct+"%"; }));
 }
 function renderHome(){
-  renderHero();
+  renderHero(); renderWeightHome();
   const now = new Date(), wd = now.getDay();
   const wdTxt = "日一二三四五六"[wd];
   const done = doneDays();
@@ -859,6 +1008,7 @@ $("#vmDel").onclick=function(){
 /* ---------- 紀錄 ---------- */
 let logWeeks=8;
 function renderHist(){
+  renderWeightHistory();
   const c=CLASSES[S.cls];
   if(c){
     $("#clsInfo").innerHTML = `<div class="row"><div style="width:64px;height:68px">${charSVG(S.cls,S.tier)}</div>
@@ -1141,7 +1291,7 @@ function healthPanel(i){
 }
 function hkSetWeight(i){
   const w=+($("#hkW"+i)||{}).value; if(!(w>=30&&w<=250)){ toast("體重請輸入 30–250"); return; }
-  S.health.weight=Math.round(w*10)/10; const l=S.logs[i];
+  recordDailyWeight(todayKey(),w); const l=S.logs[i];
   if(l && !l.kcal){ const k=estKcal(l.int||"normal", l.min); if(k){ l.kcal=k; l.kcalSrc="est"; } }
   save(); cloudDirty=true; toast(`體重已設為 ${S.health.weight} 公斤`); hkRefresh(i);
 }
@@ -1188,9 +1338,9 @@ function renderHkCard(){
   $("#hkSum").textContent = `${sum(mon)} kcal ／ ${sum(m1)} kcal`;
 }
 $("#hkWeight").addEventListener("change",()=>{
-  const w=+$("#hkWeight").value; if(!S.health) S.health={mode:"watch"};
-  S.health.weight = (w>=30&&w<=250)? Math.round(w*10)/10 : null; save();
-  toast(S.health.weight?`體重已設為 ${S.health.weight} 公斤`:"體重請輸入 30–250");
+  const value=$("#hkWeight").value;
+  if(!recordDailyWeight(todayKey(),value)){ toast("體重請輸入 30–250 公斤"); renderHkCard(); return; }
+  refreshWeightPanels(); toast(`今日體重已登記 ${S.health.weight} 公斤`); cloudBackup(true);
 });
 document.querySelectorAll("#hkMode button").forEach(b=>b.onclick=()=>{ if(!S.health) S.health={}; S.health.mode=b.dataset.m; save(); renderHkCard(); });
 $("#hkLastBtn").onclick=()=>{
@@ -1291,7 +1441,7 @@ $("#bkGo").onclick=()=>{
   if(bkMode==="imp"){
     try{ const d=JSON.parse($("#bkText").value); if(!Array.isArray(d.videos)||!Array.isArray(d.logs)) throw 0;
       const cloud=S.cloud; delete d.exportedAt; S={...S, ...d, cloud, pos:S.pos||{}}; if(!Array.isArray(S.deleted)) S.deleted=[];
-      migrateLib(); toast("還原完成"); recId=null; go(curView); }
+      normalizeWeightLogs(); migrateLib(); toast("還原完成"); recId=null; go(curView); }
     catch(e){ toast("格式不對，還原失敗"); return; }
   }
   $("#bkModal").classList.remove("on");
@@ -1362,7 +1512,7 @@ $("#cloudLoad").onclick=async function(){
   try{
     const j=await cloudCall("load"); const d=j.data;
     if(!d || !Array.isArray(d.logs) || !Array.isArray(d.videos)) throw new Error("備份內容格式不對");
-    const cloud=S.cloud; S={...S, ...d, cloud, pos:S.pos||{}}; migrateLib();
+    const cloud=S.cloud; S={...S, ...d, cloud, pos:S.pos||{}}; normalizeWeightLogs(); migrateLib();
     toast(`已還原 ${fmtTime(j.saved)} 的備份`); recId=null; go(curView);
   }catch(e){ toast("還原失敗："+e.message); }
   this.textContent="從雲端還原";
@@ -1413,7 +1563,7 @@ setTimeout(syncNewVideos, 2600);
 })();
 
 /* ---------- PWA ---------- */
-const APP_VERSION = "2026.12.21-2";
+const APP_VERSION = "2026.12.21-3";
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
     // 每次回到 App 都檢查有沒有新版
