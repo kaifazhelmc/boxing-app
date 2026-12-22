@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 08:44",
+ "updated": "2026-12-22 10:52",
  "videos": [
   {
    "id": "4rYqMrMAsJg",
@@ -15,19 +15,6 @@
    "sec": 807
   },
   {
-   "id": "RnIzwTE3OHU",
-   "title": "健身拳擊3 每日訓練 12/17（クロガネ 教練）",
-   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月17日のエクササイズ【 @tnkknkk_ch 】",
-   "type": "daily",
-   "int": "normal",
-   "min": 11,
-   "src": "game",
-   "channel": "カトウ@tnkknkk Ch.",
-   "published": "2026-12-17",
-   "added": "2026-12-21",
-   "sec": 671
-  },
-  {
    "id": "Ooo8Jsfd5zg",
    "title": "健身拳擊3 每日遊玩 第 241 回",
    "orig": "「フィットボクシング3 -Your パーソナルトレーナー-」をプレイします!第241回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플레이합니다! 제241회",
@@ -39,6 +26,19 @@
    "published": "2026-12-17",
    "added": "2026-12-18",
    "sec": 11875
+  },
+  {
+   "id": "RnIzwTE3OHU",
+   "title": "健身拳擊3 每日訓練 12/17（クロガネ 教練）",
+   "orig": "【フィットボクシング3/クロガネ(CV.杉田智和)】2026年12月17日のエクササイズ【 @tnkknkk_ch 】",
+   "type": "daily",
+   "int": "normal",
+   "min": 11,
+   "src": "game",
+   "channel": "カトウ@tnkknkk Ch.",
+   "published": "2026-12-17",
+   "added": "2026-12-21",
+   "sec": 671
   },
   {
    "id": "dB372i8mkTU",
