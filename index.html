@@ -187,7 +187,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
 /* ===== 結算 / 升級 / 轉職 ===== */
 #fx{position:fixed;inset:0;z-index:70;background:rgba(8,9,12,.92);display:none;align-items:center;justify-content:center;padding:20px}
 #fx.on{display:flex}
-.fxbox{width:100%;max-width:380px;text-align:center}
+.fxbox{width:100%;max-width:380px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;text-align:center}
 .fxbox .big{font-size:40px;font-weight:900;letter-spacing:2px;
   background:linear-gradient(90deg,#ffd36b,#ff5a3c);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
 .fxbox .gain{margin:14px 0;text-align:left;background:var(--card);border-radius:14px;padding:12px 14px;font-size:14px}
@@ -1357,7 +1357,7 @@ $("#dmGo").onclick=()=>{
 };
 
 /* ---------- 結算畫面 ---------- */
-function fxOpen(html, rays){ $("#fxbox").innerHTML=html; $("#ray").style.display=rays?"block":"none"; $("#fx").classList.add("on"); }
+function fxOpen(html, rays){ $("#fxbox").innerHTML=html; $("#ray").style.display=rays?"block":"none"; $("#fx").classList.add("on"); $("#fxbox").scrollTop=0; }
 function fxClose(){ $("#fx").classList.remove("on"); }
 $("#fx").addEventListener("click", e=>{ if(e.target.closest("[data-fxclose]")) fxClose(); });
 function showResult(g, before, after){
@@ -1699,7 +1699,7 @@ setTimeout(syncNewVideos, 2600);
 })();
 
 /* ---------- PWA ---------- */
-const APP_VERSION = "2026.12.29-1";
+const APP_VERSION = "2026.12.29-2";
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
     // 每次回到 App 都檢查有沒有新版
