@@ -383,6 +383,8 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     <label style="margin-top:0">最新體重（公斤，用來估算熱量）</label>
     <input id="hkWeight" type="number" min="30" max="250" step="0.1" inputmode="decimal" placeholder="例如 75">
     <div class="sub" style="margin-top:4px">更新這裡的體重也會登記到今日體重紀錄。</div>
+    <label><input type="checkbox" id="autoWeight" style="width:auto"> 儲存體重後自動啟動健康捷徑</label>
+    <div class="sub">此設定只套用在這台裝置。iPhone 可能會切到捷徑或要求授權。</div>
     <button class="ghost" style="margin-top:8px" id="weightHealthSet">❤️ 同步健康 App 體重</button>
     <label>熱量來源</label>
     <div class="seg" id="hkMode">
@@ -391,7 +393,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     <div class="sub" id="hkModeHint" style="margin-top:8px"></div>
     <label>本週 / 本月消耗</label>
     <div id="hkSum" style="font-weight:700"></div>
-    <div class="sub" style="margin-top:10px">需要先在「捷徑」App 建立所需的捷徑，<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md" target="_blank" rel="noopener">設定教學</a>。
+    <div class="sub" style="margin-top:10px"><a href="./shortcuts/拳擊跟練-讀取手錶.shortcut" download="拳擊跟練-讀取手錶.shortcut">下載讀取手錶</a>　<a href="./shortcuts/拳擊跟練-寫入熱量.shortcut" download="拳擊跟練-寫入熱量.shortcut">下載寫入熱量</a><br>用 iPhone 開啟下載的檔案，按「加入捷徑」。<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md" target="_blank" rel="noopener">設定教學</a>。
       <br>打完後忘了讀手錶也沒關係，可以用下面的按鈕補登到最近一筆紀錄。</div>
     <div class="row" style="margin-top:10px"><button id="hkLastBtn">⌚ 補登最近一筆</button></div>
   </div>
@@ -475,7 +477,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   <div class="sub" id="weightModalHint" style="margin-top:8px">每日保留一筆體重，可補登過去的日期。</div>
   <button class="primary bigdone" style="margin-top:16px" id="weightSave">儲存體重</button>
   <button class="bigdone" style="margin-top:8px" id="weightWriteHealth">❤️ 儲存並寫入健康 App</button>
-  <div class="sub" style="margin-top:6px">第一次使用？<a href="./shortcuts/拳擊跟練-寫入體重.shortcut" download="拳擊跟練-寫入體重.shortcut">下載寫入體重捷徑</a>，在 iPhone 開啟並加入捷徑。</div>
+  <div class="sub" style="margin-top:6px">第一次使用？<a href="./shortcuts/自動版/拳擊跟練-寫入體重.shortcut" download="拳擊跟練-寫入體重.shortcut">下載自動寫入體重捷徑</a>，在 iPhone 加入或取代舊版，省去每次確認。</div>
   <button class="ghost bigdone" id="weightDelete" style="display:none;margin-top:8px;color:var(--accent)">刪除這天的紀錄</button>
 </div></div>
 
@@ -496,8 +498,8 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   </div>
   <div class="card" style="margin-top:12px">
     <b>第一次使用：安裝捷徑</b>
-    <div class="row" style="margin-top:8px"><a class="btn" href="./shortcuts/拳擊跟練-讀取體重.shortcut" download="拳擊跟練-讀取體重.shortcut">⬇ 讀取體重</a><a class="btn" href="./shortcuts/拳擊跟練-寫入體重.shortcut" download="拳擊跟練-寫入體重.shortcut">⬇ 寫入體重</a></div>
-    <div class="sub" style="margin-top:8px">下載後從 iPhone 的「檔案」開啟，按「加入捷徑」。首次執行請允許體重的讀寫權限。<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md#體重同步" target="_blank" rel="noopener">設定教學</a></div>
+    <div class="row" style="margin-top:8px"><a class="btn" href="./shortcuts/拳擊跟練-讀取體重.shortcut" download="拳擊跟練-讀取體重.shortcut">⬇ 讀取體重</a><a class="btn" href="./shortcuts/自動版/拳擊跟練-寫入體重.shortcut" download="拳擊跟練-寫入體重.shortcut">⬇ 寫入體重</a></div>
+    <div class="sub" style="margin-top:8px">下載後從 iPhone 的「檔案」開啟，按「加入捷徑」或「取代」。首次執行請允許體重的讀寫權限。<a href="https://github.com/kaifazhelmc/boxing-app/blob/main/docs/health-shortcuts.md#體重同步" target="_blank" rel="noopener">設定教學</a></div>
   </div>
 </div></div>
 
@@ -801,6 +803,8 @@ function loadWeightDate(){
   $("#weightModalHint").textContent=row?"已有這天的紀錄，儲存會更新這筆體重。":"每日保留一筆體重，可補登過去的日期。";
 }
 function openWeightModal(date=todayKey()){
+  $("#weightSave").textContent=autoWeightEnabled()?"儲存並啟動健康捷徑":"儲存體重";
+  $("#weightWriteHealth").textContent=autoWeightEnabled()?"只存到拳擊跟練":"儲存並啟動健康捷徑";
   $("#weightDate").max=todayKey(); $("#weightDate").value=date;
   loadWeightDate(); openModal("#weightModal");
 }
@@ -808,15 +812,27 @@ $("#weightQuick").onclick=()=>openWeightModal();
 $("#weightAdd").onclick=()=>openWeightModal();
 $("#weightHistoryBtn").onclick=()=>{ go("hist"); $("#weightHeading").scrollIntoView({behavior:"smooth"}); };
 $("#weightDate").addEventListener("change",loadWeightDate);
-function saveWeightForm(writeHealth=false){
+function autoWeightEnabled(){
+  const setting=localStorage.getItem("boxing.autoWeight");
+  return setting===null ? /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1) : setting==="1";
+}
+$("#autoWeight").onchange=e=>localStorage.setItem("boxing.autoWeight",e.target.checked?"1":"0");
+
+function enterWeight(date,kg,write=autoWeightEnabled(),retry=false){
+  const unchanged=S.weightLogs.some(v=>v.date===date && v.kg===weightKg(kg));
+  if(!recordDailyWeight(date,kg)) return false;
+  if(write && (retry || !unchanged)) runShortcut(SC_WEIGHT_WRITE,`${date}|${weightKg(kg).toFixed(1)}`);
+  return true;
+}
+function saveWeightForm(writeHealth){
   const date=$("#weightDate").value, kg=$("#weightKg").value;
   if(!validWeightDate(date)){ toast("請選擇今天或過去的日期"); return; }
-  if(!recordDailyWeight(date,kg)){ toast("體重請輸入 30–250 公斤"); return; }
+  if(!enterWeight(date,kg,writeHealth,true)){ toast("體重請輸入 30–250 公斤"); return; }
   $("#weightModal").classList.remove("on"); refreshWeightPanels(); toast("體重已儲存"); cloudBackup(true);
-  if(writeHealth) runShortcut(SC_WEIGHT_WRITE,`${date}|${weightKg(kg).toFixed(1)}`);
 }
-$("#weightSave").onclick=()=>saveWeightForm();
-$("#weightWriteHealth").onclick=()=>saveWeightForm(true);
+$("#weightSave").onclick=()=>saveWeightForm(autoWeightEnabled());
+$("#weightWriteHealth").onclick=()=>saveWeightForm(!autoWeightEnabled());
 $("#weightDelete").onclick=function(){
   if(!this.dataset.confirm){ this.dataset.confirm="1"; this.textContent="再按一次確定刪除"; return; }
   if(removeDailyWeight($("#weightDate").value)){
@@ -1359,7 +1375,7 @@ function showResult(g, before, after){
 
 /* ---------- 健康 / 熱量 ---------- */
 const MET = {light:5, normal:6.5, hard:8};          // 拳擊有氧的大約運動強度係數
-const SC_READ = "拳擊跟練-讀取手錶", SC_WRITE = "拳擊跟練-寫入健康";
+const SC_READ = "拳擊跟練-讀取手錶", SC_WRITE = "拳擊跟練-寫入熱量";
 function estKcal(intensity, min){
   const w = S.health && S.health.weight; if(!w || !min) return 0;
   return Math.round((MET[intensity]||6.5) * w * (min/60));
@@ -1378,31 +1394,43 @@ function healthPanel(i){
       <button class="primary" onclick="hkRead(${i})">⌚ 讀取手錶熱量</button>
       <button id="hkPasteBtn" onclick="hkPaste(${i})">📋 貼上讀取結果</button></div>
       <div class="sub" style="margin-top:6px">先按「讀取」執行捷徑，回到這裡再按「貼上」。<br>手錶資料同步可能要等一兩分鐘。</div>`;
-  } else if(l.kcal){
-    btns = `<div class="row" style="justify-content:center;margin-top:8px"><button class="primary" onclick="hkWrite(${i})">❤️ 寫入健康 App</button></div>`;
+  }
+  if(l.kcal && l.kcalSrc!=="watch" && workoutTimes(l)){
+    btns += `<div class="row" style="justify-content:center;margin-top:8px"><button class="primary" onclick="hkWrite(${i})">寫入 ${Number(l.kcal)} kcal 到健康 App</button></div>
+      <div class="sub">手錶已記錄時請略過，以免重複計算。</div>`;
   }
   if(!l.kcal && !S.health.weight){
-    btns += `<div class="sub" style="margin-top:10px">${S.health.mode==="watch"?"手錶讀不到時，":""}填體重就能先用公式估算：</div>
+    btns += `<div class="sub" style="margin-top:10px">${S.health.mode==="watch"?"手錶讀不到時，":""}填體重會登記到今天${autoWeightEnabled()?"並啟動健康捷徑":""}，也能估算熱量：</div>
       <div class="row" style="justify-content:center;margin-top:6px;gap:6px">
       <input id="hkW${i}" type="number" inputmode="decimal" placeholder="體重 kg" style="width:120px;padding:7px 10px">
       <button onclick="hkSetWeight(${i})">估算</button></div>`;
   }
   btns += `<div class="row" style="justify-content:center;margin-top:6px;gap:6px">
     <input id="hkMan${i}" type="number" inputmode="numeric" placeholder="手動輸入 kcal" style="width:140px;padding:7px 10px">
-    <button onclick="hkManual(${i})">儲存</button></div>`;
+    <button onclick="hkManual(${i})">儲存</button></div>
+    <div class="sub" style="margin-top:8px"><a href="./shortcuts/拳擊跟練-讀取手錶.shortcut" download="拳擊跟練-讀取手錶.shortcut">下載讀取手錶</a>　<a href="./shortcuts/拳擊跟練-寫入熱量.shortcut" download="拳擊跟練-寫入熱量.shortcut">下載寫入熱量</a></div>`;
   return `<div class="gain hk" style="text-align:center"><div class="sub" style="display:block">消耗熱量${src?`（${src}）`:""}</div><div style="display:block">${kc}</div>${btns}</div>`;
 }
 function hkSetWeight(i){
   const w=+($("#hkW"+i)||{}).value; if(!(w>=30&&w<=250)){ toast("體重請輸入 30–250"); return; }
-  recordDailyWeight(todayKey(),w); const l=S.logs[i];
+  enterWeight(todayKey(),w); const l=S.logs[i];
   if(l && !l.kcal){ const k=estKcal(l.int||"normal", l.min); if(k){ l.kcal=k; l.kcalSrc="est"; } }
   save(); cloudDirty=true; toast(`體重已設為 ${S.health.weight} 公斤`); hkRefresh(i);
 }
 function hkRefresh(i){ const el=$("#hkPanel"); if(el && $("#fx").classList.contains("on")) el.innerHTML=healthPanel(i); renderHome(); try{renderHkCard();}catch(e){} }
+function workoutTimes(l){
+  const end=Date.parse(l.end), start=Date.parse(l.start);
+  if(!Number.isFinite(end) || dkey(new Date(end))!==l.date) return null;
+  const from=Number.isFinite(start)?start:end-Number(l.min)*60000;
+  if(!Number.isFinite(from) || from>=end) return null;
+  return [from,end];
+}
 function hkRead(i){
   const l=S.logs[i]; if(!l) return;
   // 往前多抓 1 分鐘、往後多抓 2 分鐘，涵蓋手錶開始/結束的時間差
-  const st=new Date(new Date(l.start||l.end).getTime()-60000).toISOString(), en=new Date(new Date(l.end).getTime()+120000).toISOString();
+  const times=workoutTimes(l);
+  if(!times){ toast("缺少原始運動時間，請手動輸入熱量"); return; }
+  const st=new Date(times[0]-60000).toISOString(), en=new Date(times[1]+120000).toISOString();
   hkPending=i; runShortcut(SC_READ, `${st}|${en}`);
 }
 let hkPending=null;
@@ -1423,13 +1451,18 @@ function hkManual(i){
   Object.assign(S.logs[i], {kcal:v, kcalSrc:"manual"}); save(); cloudDirty=true; toast(`已記錄 ${v} kcal`); hkRefresh(i);
 }
 function hkWrite(i){
-  const l=S.logs[i]; if(!l||!l.kcal) return;
-  runShortcut(SC_WRITE, `${Math.max(1,l.min)},${l.kcal}`);
-  l.toHealth=true; save();
+  const l=S.logs[i];
+  if(!l || l.kcalSrc==="watch") return;
+  const kcal=Math.round(Number(l.kcal)), times=workoutTimes(l);
+  if(!times || !(kcal>=1 && kcal<=3000)){ toast("請確認運動時間和熱量"); return; }
+  const [start,end]=times.map(t=>new Date(t).toISOString());
+  runShortcut(SC_WRITE, `${start}|${end},${kcal}`);
+  toast("已啟動捷徑，請到健康 App 確認活動能量");
 }
 function renderHkCard(){
   if(!$("#hkCard")) return;
   if(!S.health) S.health={mode:"watch",weight:null};
+  $("#autoWeight").checked=autoWeightEnabled();
   $("#hkWeight").value = S.health.weight||"";
   document.querySelectorAll("#hkMode button").forEach(b=>b.classList.toggle("on", b.dataset.m===S.health.mode));
   $("#hkModeHint").textContent = S.health.mode==="watch"
@@ -1442,7 +1475,7 @@ function renderHkCard(){
 }
 $("#hkWeight").addEventListener("change",()=>{
   const value=$("#hkWeight").value;
-  if(!recordDailyWeight(todayKey(),value)){ toast("體重請輸入 30–250 公斤"); renderHkCard(); return; }
+  if(!enterWeight(todayKey(),value)){ toast("體重請輸入 30–250 公斤"); renderHkCard(); return; }
   refreshWeightPanels(); toast(`今日體重已登記 ${S.health.weight} 公斤`); cloudBackup(true);
 });
 document.querySelectorAll("#hkMode button").forEach(b=>b.onclick=()=>{ if(!S.health) S.health={}; S.health.mode=b.dataset.m; save(); renderHkCard(); });
@@ -1666,7 +1699,7 @@ setTimeout(syncNewVideos, 2600);
 })();
 
 /* ---------- PWA ---------- */
-const APP_VERSION = "2026.12.22-2";
+const APP_VERSION = "2026.12.29-1";
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
     // 每次回到 App 都檢查有沒有新版
