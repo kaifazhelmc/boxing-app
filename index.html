@@ -117,6 +117,12 @@ textarea{min-height:110px;font-size:16px;font-family:ui-monospace,Menlo,monospac
 .weight-stat b{display:block;font-size:20px;margin-top:3px}.weight-chart{width:100%;height:auto;display:block;color:var(--sub)}
 .weight-row{width:100%;justify-content:space-between;padding:10px 0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left}
 .weight-row:last-child{border-bottom:0}.weight-row strong{font-size:15px}.weight-row span{color:var(--sub)}
+.advice{font-size:14px;line-height:1.6;margin:8px 0}
+.coach-note{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.coach-title{color:var(--accent2);font-size:15px;font-weight:700}
+.goal-input{display:flex;align-items:center;gap:8px;margin:6px 0}
+.goal-input input{flex:1;min-width:0;width:0}
+.coach-note button[hidden]{display:none}
 a{color:var(--accent2)}
 
 /* ===== 進場動畫 ===== */
@@ -291,6 +297,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   <div class="card" style="margin-top:8px" id="weightHome">
     <div class="row between"><div><div class="sub" id="weightTodayLabel">今日體重</div><div class="weight-value" id="weightTodayValue">—</div></div><button class="primary" id="weightQuick">＋ 登記體重</button></div>
     <div class="row between" style="margin-top:7px"><span class="sub" id="weightHomeHint"></span><div class="row" style="gap:4px"><button class="ghost" id="weightHealthBtn" style="padding:5px 8px">健康同步</button><button class="ghost" id="weightHistoryBtn" style="padding:5px 8px">體重趨勢 ›</button></div></div>
+    <div id="weightBrief" class="coach-note sub" style="color:var(--accent2)"></div>
   </div>
 
   <h2>本週紀錄</h2>
@@ -303,6 +310,10 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
   <div class="card" style="margin-top:8px">
     <div class="sub">最近 14 天</div>
     <div class="dots" id="dots"></div>
+    <div class="coach-note">
+      <div class="row between"><b id="planSummary" class="coach-title"></b><button class="ghost" id="planDetails">查看安排 ›</button></div>
+      <div class="advice" id="todayAdvice" aria-live="polite"></div>
+    </div>
   </div>
   <div id="nagBox"></div>
 
@@ -343,6 +354,19 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     <div class="row between"><span class="sub">最近 12 週（每週打拳天數）</span><span class="sub" id="barsGoal"></span></div>
     <div class="bars" id="bars"></div>
   </div>
+  <h2 id="planHeading">跟練安排</h2>
+  <div class="card">
+    <b class="coach-title" id="planRecommendation"></b>
+    <div class="advice" id="planBasis"></div>
+    <div class="sub" id="planReason"></div>
+    <details class="sub" style="margin-top:8px"><summary>建議怎麼算？</summary>
+      同一天跟練多次只算一天。用過去 28 天的天數除以 4，取整數後加 1，建議範圍為每週 2–5 天。這是跟練排程的參考，可依體力調整。
+    </details>
+    <div class="coach-note">
+      <div id="planSchedule" class="advice"></div>
+      <button class="primary" id="usePlan" hidden></button>
+    </div>
+  </div>
   <h2 id="weightHeading">體重紀錄</h2>
   <div class="card">
     <div class="row between"><div><span class="sub">最新體重</span><div class="weight-value" id="weightLatest">—</div></div><button class="primary" id="weightAdd">＋ 登記／補登</button></div>
@@ -353,6 +377,18 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     </div>
     <div class="seg segsm" id="weightRange"><button data-days="7">7 天</button><button data-days="30" class="on">30 天</button><button data-days="0">全部</button></div>
     <div id="weightGraph" style="margin-top:12px"></div>
+    <div class="coach-note">
+      <b class="coach-title">體重趨勢分析</b>
+      <div class="advice" id="weightTrend"></div>
+      <div class="sub" id="weightComparison"></div>
+      <div class="advice" id="weightAdvice"></div>
+      <div class="sub" id="weightMeans"></div>
+      <label for="goalKg">目標體重（公斤，選填）</label>
+      <div class="goal-input">
+        <input type="number" step="0.1" min="30" max="250" inputmode="decimal" id="goalKg" placeholder="留空可清除目標">
+        <button id="saveGoalKg">儲存目標</button>
+      </div>
+    </div>
     <div class="sub" style="margin:8px 0 4px">歷史紀錄（點一下可修改或刪除）</div>
     <div id="weightList"></div>
     <div class="row" style="justify-content:center;margin-top:8px"><button class="ghost" id="weightMore" style="display:none">顯示更早的紀錄</button></div>
@@ -682,7 +718,8 @@ function minuteXp(int, min, cls){
 }
 function weekStart(d){ const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
 function weekDays(from){ const s=dkey(from), e=new Date(from); e.setDate(e.getDate()+7); const ek=dkey(e);
-  return new Set(S.logs.filter(l=>l.date>=s && l.date<ek).map(l=>l.date)).size; }
+  const today=todayKey();
+  return new Set(S.logs.filter(l=>l.date>=s && l.date<ek && l.date<=today).map(l=>l.date)).size; }
 function calcXp(int, min){
   const parts=[]; const mx = minuteXp(int, min, S.cls);
   parts.push([`訓練 ${Math.round(mx.m)} 分（${INT_TXT[int]}）`, mx.base]);
@@ -757,7 +794,116 @@ function weightChange(days){
   return `${delta>0?"+":""}${delta.toFixed(1)} kg`;
 }
 function weightValue(kg){ return `${Number(kg).toFixed(1)}<small>kg</small>`; }
+// 用本機日曆切分日期，跨月與日光節約時間切換時仍按天計算。
+function dayOffset(date,days){
+  const d=new Date(date);
+  d.setDate(d.getDate()+days);
+  return dkey(d);
+}
+
+function weightAdvice(now){
+  const start=dayOffset(now,-6), previous=dayOffset(now,-13), today=dkey(now);
+  const recent=S.weightLogs.filter(v=>v.date>=start && v.date<=today);
+  const prior=S.weightLogs.filter(v=>v.date>=previous && v.date<start);
+  const mean=rows=>rows.length ? weightKg(rows.reduce((sum,v)=>sum+v.kg,0)/rows.length) : null;
+  const current=mean(recent), before=mean(prior);
+  const enough=recent.length>=3 && prior.length>=3;
+  let summary, advice;
+  if(!recent.length){
+    summary=S.weightLogs.length?"近 7 天沒有新體重":"從第一筆體重開始";
+    advice="可在早上起床後，用同一台體重計量測。也可以從健康 App 匯入近期紀錄。";
+  }else if(!enough){
+    summary=`近 7 天平均 ${current.toFixed(1)} kg（${recent.length} 天）`;
+    advice=recent.length<3 ? `這 7 天再記 ${3-recent.length} 天。每次盡量在相同時段量測，方便比較。`
+      : "前 7 天的紀錄較少。有舊資料可以補登，或下週繼續在相同時段量測。";
+  }else{
+    const change=weightKg(current-before);
+    summary=`近 7 天平均 ${current.toFixed(1)} kg，`+(change===0?"與前 7 天持平":`比前 7 天${change>0?"高":"低"} ${Math.abs(change).toFixed(1)} kg`);
+    advice=change===0?"兩段平均相同，先照原本的頻率量測。若有想維持的體重，可以填在下方。"
+      :"再觀察一週，看看變化是否持續。若有目標體重，填入下方就能追蹤差距。";
+    if(validWeight(S.health.goalKg)){
+      const goal=weightKg(S.health.goalKg), gap=weightKg(current-goal);
+      const approach=weightKg(Math.abs(before-goal)-Math.abs(gap));
+      if(gap===0) advice="近 7 天平均已達到目標。維持目前的量測習慣，觀察接下來一週的平均。";
+      else if((before-goal)*gap<0) advice="兩週平均值已跨過目標。先確認目標是否仍合適，再決定下一步。";
+      else {
+        advice=`平均比目標${gap>0?"高":"低"} ${Math.abs(gap).toFixed(1)} kg。`;
+        advice+=approach>0?"這週更接近目標，先維持目前的節奏。":approach<0?"這週離目標較遠。先核對量測時間與條件，再觀察一週。":"兩週差距相同，可以再追蹤一週。";
+      }
+    }
+  }
+  return {summary,advice,current,before,recent:recent.length,prior:prior.length};
+}
+
+function trainingAdvice(now,done){
+  const today=dkey(now), first=dayOffset(now,-28);
+  const dates=[...done];
+  const days=dates.filter(d=>d>=first && d<today).length;
+  const average=days/4;
+  const target=Math.min(5,Math.max(2,Math.floor(average)+1));
+  const goal=Number(S.weekGoal)||3, monday=dkey(weekStart(now));
+  const completed=dates.filter(d=>d>=monday && d<=today).length;
+  const trained=done.has(today), tired=S.mood==="tired";
+  const rest=trained || tired || streakBefore(today)>=2 || completed>=goal;
+  const minutes=days<4?15:days<12?20:25;
+  let action;
+  if(trained) action="今天已完成，接下來可以休息。";
+  else if(tired) action="今天有點累，先休息，明天再看精神。";
+  else if(completed>=goal) action="本週已達標，今天可以休息。";
+  else if(rest) action="已連練至少兩天，今天留給恢復。";
+  else action=`今天可試 ${minutes} 分鐘${days<4?"輕鬆":"一般強度"}的跟練。`;
+
+  // 優先隔天練，週末不足的天數留到下週重新安排。
+  const slots=[];
+  const sunday=6-((now.getDay()+6)%7);
+  const skipToday=rest || done.has(dayOffset(now,-1));
+  for(let i=skipToday?1:0;i<=sunday && slots.length<goal-completed;i+=2){
+    slots.push("週"+"日一二三四五六"[(now.getDay()+i)%7]);
+  }
+  if(skipToday && !rest) action="昨天已跟練，今天可以休息，明天再看精神。";
+  let schedule=slots.length?`本週可排${slots.join("、")}，每次約 ${minutes} 分鐘。`:"";
+  if(completed+slots.length<goal) schedule+="這週剩下的天數不用趕著補課。";
+  if(completed>=goal) schedule="下週可依照精神和時間安排，累的時候留一天休息。";
+  return {days,average,target,action,schedule,minutes,easy:skipToday || days<4};
+}
+
+function renderWeightAdvice(){
+  const weight=weightAdvice(new Date());
+  $("#weightBrief").textContent=weight.summary;
+  $("#weightTrend").textContent=weight.summary;
+  $("#weightAdvice").textContent=weight.advice;
+  $("#weightMeans").textContent=`近 7 天量了 ${weight.recent} 天，前 7 天量了 ${weight.prior} 天。兩段各量滿 3 天才比較平均值。`;
+  const comparison=weight.before===null?[]:[`前 7 天平均 ${weight.before.toFixed(1)} kg`];
+  if(validWeight(S.health.goalKg)) comparison.push(`目標 ${Number(S.health.goalKg).toFixed(1)} kg`);
+  $("#weightComparison").textContent=comparison.join("・");
+  $("#goalKg").value=validWeight(S.health.goalKg)?S.health.goalKg:"";
+}
+function renderPlan(plan){
+  $("#todayAdvice").textContent=plan.action;
+  $("#planSummary").textContent=`建議每週 ${plan.target} 天`;
+  $("#planRecommendation").textContent=`建議每週 ${plan.target} 天，每次約 ${plan.minutes} 分鐘`;
+  $("#planReason").textContent=plan.days===0?"最近沒有跟練紀錄，可以先選兩個方便的日子，從輕鬆的短片開始。"
+    :plan.average>=5?"近期平均每週已練到 5 天以上，這週可以多留一些休息時間。"
+    :plan.average<2?"先試著每週固定兩天，兩次之間留一天休息。"
+    :"如果目前的節奏很輕鬆，可以挑一個空檔多練一天。";
+  $("#planBasis").textContent=`過去 28 天（不含今天）練了 ${plan.days} 天，平均每週 ${plan.average.toFixed(1)} 天。`;
+  $("#planSchedule").textContent=`目前目標每週 ${Number(S.weekGoal)||3} 天。${plan.schedule}`;
+  $("#usePlan").hidden=plan.target===Number(S.weekGoal);
+  $("#usePlan").textContent=`目標改為每週 ${plan.target} 天`;
+}
+$("#planDetails").onclick=()=>{ go("hist"); $("#planHeading").scrollIntoView({behavior:"smooth"}); };
+$("#saveGoalKg").onclick=()=>{
+  const field=$("#goalKg");
+  if(field.validity.badInput || (field.value!=="" && !validWeight(field.value))){ toast("目標請輸入 30–250 公斤"); return; }
+  S.health.goalKg=field.value===""?null:weightKg(field.value);
+  save(); cloudDirty=true; renderWeightAdvice(); toast(S.health.goalKg?"目標體重已儲存":"已清除目標體重");
+};
+$("#usePlan").onclick=()=>{
+  S.weekGoal=trainingAdvice(new Date(),doneDays()).target;
+  save(); cloudDirty=true; renderHome(); toast(`每週目標已改為 ${S.weekGoal} 天`);
+};
 function renderWeightHome(){
+  renderWeightAdvice();
   const today=S.weightLogs.find(v=>v.date===todayKey()), latest=S.weightLogs.at(-1);
   $("#weightTodayLabel").textContent=today?"今日體重":"今日體重尚未登記";
   $("#weightTodayValue").innerHTML=today?weightValue(today.kg):latest?weightValue(latest.kg):"—";
@@ -947,18 +1093,22 @@ function renderHero(animFrom){
     ${canAdvance(info.lv)?`<button class="adv" onclick="advance()">✦ 轉職為「${tierName(S.cls,S.tier+1)}」</button>`:""}`;
   if(animFrom!=null) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const i=$("#hero .xpbar i"); if(i) i.style.width=info.pct+"%"; }));
 }
+let adviceDate="";
 function renderHome(){
+  const now=new Date(), wd=now.getDay(), done=doneDays();
+  const plan=trainingAdvice(now,done);
+  adviceDate=dkey(now);
+  renderPlan(plan);
   renderHero(); renderWeightHome();
-  const now = new Date(), wd = now.getDay();
   const wdTxt = "日一二三四五六"[wd];
-  const done = doneDays();
-  $("#greet").textContent = `今天星期${wdTxt}` + (done.has(todayKey()) ? "・今天已完成 ✓" : (wd===0||wd===6 ? "・週末可以挑長一點的" : "・平日 15–20 分鐘就很好"));
+  $("#greet").textContent = `今天星期${wdTxt}` + (done.has(todayKey()) ? "・今天已完成 ✓" : "");
   // 連續天數（今天沒打不中斷，從昨天往回算）
   let streak=0, d=new Date(); if(!done.has(dkey(d))) d.setDate(d.getDate()-1);
   while(done.has(dkey(d))){ streak++; d.setDate(d.getDate()-1); }
   // 本週（週一起算）
   const mon=weekStart(now), mk=dkey(mon);
-  const wl = S.logs.filter(l=>l.date>=mk);
+  const today=todayKey();
+  const wl = S.logs.filter(l=>l.date>=mk && l.date<=today);
   const goal=S.weekGoal||3, wd2=weekDays(mon);
   $("#sWeek").textContent=`${wd2} / ${goal}`;
   $("#sGoalBar").style.width=Math.min(100,wd2/goal*100)+"%";
@@ -972,7 +1122,7 @@ function renderHome(){
     h+=`<div class="dot ${done.has(k)?"done":""} ${i===0?"today":""}">${x.getDate()}</div>`; }
   $("#dots").innerHTML=h;
   document.querySelectorAll("#moodSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.mood));
-  renderRec();
+  renderRec(false,plan);
 }
 function renderNag(){
   const el=$("#nagBox"); if(!el) return;
@@ -981,11 +1131,14 @@ function renderNag(){
   el.innerHTML=`<div class="card nag"><b>☁️ 記得備份</b><div class="sub" style="margin-top:4px">已經有 ${S.logs.length} 筆紀錄，現在只存在這支手機裡。設定 Google 雲端備份後，換手機也不怕不見。</div>
     <div class="row" style="margin-top:10px"><button class="primary" onclick="go('set');setTimeout(()=>$('#cloudH').scrollIntoView({behavior:'smooth'}),100)">去設定</button><button class="ghost" onclick="S.nagOff=new Date().toISOString();save();renderNag()">之後再說</button></div></div>`;
 }
-let recId=null;
-function pickRec(exclude){
+let recId=null, recKey="";
+function pickRec(exclude,plan){
   const wd=new Date().getDay(), weekend = wd===0||wd===6;
-  const daily = S.videos.filter(v=>isWorkoutVideo(v) && !v.noEmbed);
+  let daily = S.videos.filter(v=>isWorkoutVideo(v) && !v.noEmbed);
   if(!daily.length) return null;
+  const suitable=daily.filter(v=>v.min && v.min<=plan.minutes+5 && (plan.easy?v.int==="light":v.int==="normal"));
+  // 首選配合今天的建議，手動換片仍能輪到其他課程。
+  if(!exclude && suitable.length) daily=suitable;
   const want = S.mood==="tired" ? ["light"] : S.mood==="good" ? (weekend?["hard","normal"]:["normal","hard"]) : (weekend?["normal","hard"]:["normal","light"]);
   const alternatives=daily.filter(v=>v.id!==exclude);
   let pool=alternatives.length ? alternatives : daily;
@@ -1008,9 +1161,11 @@ function pickRec(exclude){
   const options=favorites.length && Math.random()<0.5 ? favorites : choices;
   return options[Math.floor(Math.random()*options.length)];
 }
-function renderRec(force){
+function renderRec(force,plan=trainingAdvice(new Date(),doneDays())){
+  const key=[todayKey(),plan.easy,plan.minutes,S.mood].join("|");
+  if(key!==recKey){ recId=null; recKey=key; }
   let v = (!force && recId) ? S.videos.find(x=>x.id===recId && isWorkoutVideo(x)) : null;
-  if(!v){ v = pickRec(force?recId:null); recId = v?v.id:null; }
+  if(!v){ v = pickRec(force?recId:null,plan); recId = v?v.id:null; }
   if(!v){ $("#recCard").innerHTML='<div class="empty">影片庫裡還沒有每日訓練影片</div>'; return; }
   $("#recCard").innerHTML = `<div class="rec">
     <div class="thumb" style="background-image:url(${thumb(v.id)})">${v.min?`<span class="len">${v.min} 分</span>`:""}</div>
@@ -1127,6 +1282,7 @@ $("#vmDel").onclick=function(){
 /* ---------- 紀錄 ---------- */
 let logWeeks=8;
 function renderHist(){
+  renderWeightAdvice(); renderPlan(trainingAdvice(new Date(),doneDays()));
   renderWeightHistory();
   const c=CLASSES[S.cls];
   if(c){
@@ -1216,6 +1372,14 @@ function renderSet(){
 
 /* ---------- 導覽 ---------- */
 let curView="home";
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState!=="visible" || adviceDate===todayKey()) return;
+  if(curView==="home") renderHome();
+  else if(curView==="hist"){
+    renderPlan(trainingAdvice(new Date(),doneDays()));
+    if(document.activeElement!==$("#goalKg")) renderWeightAdvice();
+  }
+});
 function go(v){
   curView=v; $("#playerView").style.display="none";
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on", s.id===v));
@@ -1699,7 +1863,7 @@ setTimeout(syncNewVideos, 2600);
 })();
 
 /* ---------- PWA ---------- */
-const APP_VERSION = "2026.12.29-2";
+const APP_VERSION = "2026.12.29-3";
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
     // 每次回到 App 都檢查有沒有新版
