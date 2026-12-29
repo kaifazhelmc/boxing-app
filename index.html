@@ -313,6 +313,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     <div class="coach-note">
       <div class="row between"><b id="planSummary" class="coach-title"></b><button class="ghost" id="planDetails">查看安排 ›</button></div>
       <div class="advice" id="todayAdvice" aria-live="polite"></div>
+      <button id="checkRecovery">肌肉恢復自評與飲食建議 ›</button>
     </div>
   </div>
   <div id="nagBox"></div>
@@ -354,6 +355,37 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
     <div class="row between"><span class="sub">最近 12 週（每週打拳天數）</span><span class="sub" id="barsGoal"></span></div>
     <div class="bars" id="bars"></div>
   </div>
+  <h2 id="recoveryHeading">今天的恢復與飲食</h2>
+  <div class="card" id="recoveryCard">
+    <div class="sub" id="recentLoad"></div>
+    <div class="sub">自評當天有效，選取後自動儲存。體重無法反映肌肉修復百分比。</div>
+    <label for="soreness">出拳、轉身或蹲下時的感覺</label>
+    <select id="soreness" style="width:100%">
+      <option value="">尚未評估</option><option value="ok">活動自如，沒有疼痛</option>
+      <option value="mild">輕微痠緊，動作正常</option><option value="limited">痠痛影響動作或有刺痛</option>
+      <option value="urgent">異常劇痛、明顯無力或茶色尿</option>
+    </select>
+    <label for="rested">昨晚睡醒後</label>
+    <select id="rested" style="width:100%"><option value="">尚未評估</option><option value="yes">睡得夠、有精神</option><option value="no">睡不夠或仍疲累</option></select>
+    <div class="coach-note" aria-live="polite">
+      <b class="coach-title" id="recoveryAction"></b>
+      <div class="advice" id="recoverySteps"></div>
+      <div class="sub" id="sleepSteps"></div>
+    </div>
+    <div class="coach-note" id="mealSection">
+      <b class="coach-title">下一餐怎麼吃</b>
+      <label for="mealGap">今天最想補強的部分</label>
+      <select id="mealGap" style="width:100%"><option value="">給我一份搭配範例</option><option value="protein">這餐少了蛋白質</option><option value="fuel">空腹或距離正餐還很久</option><option value="water">流汗多、口渴</option><option value="plants">蔬菜水果吃得少</option></select>
+      <div class="advice" id="mealSteps" aria-live="polite"></div>
+      <div class="sub" id="waterSteps"></div>
+    </div>
+    <details class="coach-note sub"><summary>建議依據</summary>
+      <a href="https://my.clevelandclinic.org/health/symptoms/delayed-onset-muscle-soreness" target="_blank" rel="noreferrer">運動後痠痛</a> ・
+      <a href="https://www.cdc.gov/niosh/rhabdo/signs-symptoms/" target="_blank" rel="noreferrer">警示症狀</a> ・
+      <a href="https://www.betterhealth.vic.gov.au/health/healthyliving/sporting-performance-and-food" target="_blank" rel="noreferrer">運動營養</a> ・
+      <a href="https://www.cdc.gov/sleep/about/" target="_blank" rel="noreferrer">睡眠</a>
+    </details>
+  </div>
   <h2 id="planHeading">跟練安排</h2>
   <div class="card">
     <b class="coach-title" id="planRecommendation"></b>
@@ -382,6 +414,7 @@ img.charimg.bob{animation:charBob 1.2s ease-in-out infinite}
       <div class="advice" id="weightTrend"></div>
       <div class="sub" id="weightComparison"></div>
       <div class="advice" id="weightAdvice"></div>
+      <div class="weight-stat advice" id="weightNext"></div>
       <div class="sub" id="weightMeans"></div>
       <label for="goalKg">目標體重（公斤，選填）</label>
       <div class="goal-input">
@@ -835,7 +868,83 @@ function weightAdvice(now){
   return {summary,advice,current,before,recent:recent.length,prior:prior.length};
 }
 
+function recoveryToday(now){
+  return S.recovery?.date===dkey(now)?S.recovery:{};
+}
+
+function nutritionAdvice(weight){
+  const goal=S.health.goalKg;
+  if(weight.recent<3 || !validWeight(goal)){
+    return "這週先記下量測時間、睡眠與跟練感受。一天的變化可能受水分影響，先維持規律三餐。";
+  }
+  const gap=weightKg(weight.current-weightKg(goal));
+  const closer=weight.prior>=3 && Math.abs(weight.current-goal)<Math.abs(weight.before-goal);
+  if(!gap || closer) return "這週延續目前的份量，記下飯後飽足感與跟練時的精神。下週再比較平均體重，看看這個吃法能否持續。";
+  if(gap>0) return "若目標是減重，這週先選一項容易維持的改變。例如把一杯含糖飲料換成無糖茶，正餐保留主食、蛋白質與蔬菜。下週再看平均值和體力。";
+  return "若目標是增重，試著在兩餐之間加一份點心，例如原味優格搭香蕉和堅果，或豆漿搭花生吐司。下週對照平均體重和食慾。";
+}
+
+function recoveryPlan(now){
+  const check=recoveryToday(now), today=dkey(now), start=dayOffset(now,-2);
+  const logs=S.logs.filter(l=>l.date>=start && l.date<=today);
+  const minutes=Math.round(logs.reduce((sum,l)=>sum+(Number(l.min)||0),0));
+  const hard=logs.filter(l=>l.int==="hard").length;
+  const urgent=check.soreness==="urgent";
+  const tired=check.rested==="no" || (S.mood==="tired" && (!S.moodDate || S.moodDate===today));
+  let pause="", steps="";
+  if(urgent){
+    pause="立即停止運動，現在就去急診。";
+    steps="運動後異常劇痛、明顯無力或茶色尿可能是橫紋肌溶解的警訊。就醫時說明最近的運動量和症狀出現時間。";
+  }else if(check.soreness==="limited"){
+    pause="暫停打拳，先評估疼痛。";
+    steps="避免會痛的出拳、轉體或深蹲。若有刺痛、腫脹、疼痛加劇或動作受限，請儘快就醫評估。";
+  }else if(tired){
+    pause="今天先休息，明天再評估精神和痠痛。";
+    steps="若日常活動舒服，可以輕鬆散步。明早確認活動自如、精神恢復，再考慮短時間跟練。";
+  }else if(check.soreness==="mild"){
+    pause="今天先讓痠緊的肌群休息。";
+    steps="可輕鬆走動，在舒服的範圍活動肩膀和髖部。若疼痛增加就停下。等日常動作恢復正常，再從輕鬆的短片開始。";
+  }else if(!check.soreness || !check.rested){
+    steps="先回想抬手、轉身和上下樓梯時是否舒服，再填上面的兩項。運動後的痠痛可能隔天才出現。";
+  }else{
+    steps="目前自評活動正常。下次練習先放慢出拳和轉身速度，確認肩、腰、膝都舒服再加快。出現疼痛就停止。";
+  }
+  return {check,minutes,hard,urgent,pause,steps,tired,trained:logs.some(l=>l.date===today)};
+}
+
+function renderRecovery(plan){
+  const r=plan.recovery;
+  for(const id of ["soreness","rested","mealGap"]) $("#"+id).value=r.check[id]||"";
+  $("#recentLoad").textContent=`含今天近 3 天跟練 ${r.minutes} 分鐘，其中高強度 ${r.hard} 次。`;
+  $("#recoveryAction").textContent=plan.action;
+  $("#recoverySteps").textContent=r.steps;
+  $("#sleepSteps").textContent=r.urgent?"":r.tired?"今晚先固定起床時間，往前預留足夠睡眠，睡前半小時先放下手機。":"今晚盡量按平常時間入睡，明天起床再確認痠痛是否減輕。";
+  $("#mealSection").hidden=r.urgent;
+  const meals={
+    protein:"便當可加滷豆腐、雞蛋或魚，吃素可選毛豆和豆漿。搭配原有的飯或地瓜，補充運動後需要的蛋白質和醣類。",
+    fuel:"距離下一餐還久，可以先吃香蕉配無糖豆漿，或吐司配牛奶。若快要跟練，先選自己容易消化的小份點心。",
+    plants:"便當加一份燙青菜，點心選一份水果。例如雞腿飯配青花菜，下午吃芭樂。",
+    water:"先到涼爽處休息，分次喝水。若長時間大量流汗，可搭配一般正餐補充鹽分。"
+  };
+  const example=r.trained?"練完可吃地瓜、茶葉蛋、無糖豆漿和一份水果。主食補充能量，蛋白質幫助肌肉修復。"
+    :plan.rest?"休息日也要規律吃。試試糙米飯、豆腐或魚、兩樣青菜，依飢餓感調整份量。"
+    :"練前若餓，可以先吃香蕉。練完下一餐選雞肉飯配青菜，或糙米飯配豆腐、毛豆和菇類。";
+  $("#mealSteps").textContent=Object.hasOwn(meals,r.check.mealGap)?meals[r.check.mealGap]:example;
+  $("#waterSteps").textContent="平時以水為主，跟練時把水放在手邊，休息時小口喝。";
+}
+
+$("#checkRecovery").onclick=()=>{ go("hist"); $("#recoveryHeading").scrollIntoView({behavior:"smooth"}); };
+for(const id of ["soreness","rested","mealGap"]){
+  $("#"+id).onchange=event=>{
+    S.recovery={...recoveryToday(new Date()),date:todayKey(),[id]:event.target.value};
+    save(); cloudDirty=true;
+    renderPlan(trainingAdvice(new Date(),doneDays()));
+    if(id==="soreness") renderWeightAdvice();
+  };
+}
+
 function trainingAdvice(now,done){
+  const recovery=recoveryPlan(now);
   const today=dkey(now), first=dayOffset(now,-28);
   const dates=[...done];
   const days=dates.filter(d=>d>=first && d<today).length;
@@ -843,12 +952,11 @@ function trainingAdvice(now,done){
   const target=Math.min(5,Math.max(2,Math.floor(average)+1));
   const goal=Number(S.weekGoal)||3, monday=dkey(weekStart(now));
   const completed=dates.filter(d=>d>=monday && d<=today).length;
-  const trained=done.has(today), tired=S.mood==="tired";
-  const rest=trained || tired || streakBefore(today)>=2 || completed>=goal;
+  const trained=done.has(today);
+  const rest=!!recovery.pause || trained || streakBefore(today)>=2 || completed>=goal;
   const minutes=days<4?15:days<12?20:25;
   let action;
   if(trained) action="今天已完成，接下來可以休息。";
-  else if(tired) action="今天有點累，先休息，明天再看精神。";
   else if(completed>=goal) action="本週已達標，今天可以休息。";
   else if(rest) action="已連練至少兩天，今天留給恢復。";
   else action=`今天可試 ${minutes} 分鐘${days<4?"輕鬆":"一般強度"}的跟練。`;
@@ -864,7 +972,11 @@ function trainingAdvice(now,done){
   let schedule=slots.length?`本週可排${slots.join("、")}，每次約 ${minutes} 分鐘。`:"";
   if(completed+slots.length<goal) schedule+="這週剩下的天數不用趕著補課。";
   if(completed>=goal) schedule="下週可依照精神和時間安排，累的時候留一天休息。";
-  return {days,average,target,action,schedule,minutes,easy:skipToday || days<4};
+  if(recovery.pause){
+    action=recovery.pause;
+    schedule="等身體狀況改善後再安排下一次，不必補課。";
+  }
+  return {days,average,target,action,schedule,minutes,easy:skipToday || days<4,rest:skipToday,recovery};
 }
 
 function renderWeightAdvice(){
@@ -872,6 +984,7 @@ function renderWeightAdvice(){
   $("#weightBrief").textContent=weight.summary;
   $("#weightTrend").textContent=weight.summary;
   $("#weightAdvice").textContent=weight.advice;
+  $("#weightNext").textContent=recoveryToday(new Date()).soreness==="urgent"?"請先就醫，暫緩調整體重計畫。":nutritionAdvice(weight);
   $("#weightMeans").textContent=`近 7 天量了 ${weight.recent} 天，前 7 天量了 ${weight.prior} 天。兩段各量滿 3 天才比較平均值。`;
   const comparison=weight.before===null?[]:[`前 7 天平均 ${weight.before.toFixed(1)} kg`];
   if(validWeight(S.health.goalKg)) comparison.push(`目標 ${Number(S.health.goalKg).toFixed(1)} kg`);
@@ -879,6 +992,7 @@ function renderWeightAdvice(){
   $("#goalKg").value=validWeight(S.health.goalKg)?S.health.goalKg:"";
 }
 function renderPlan(plan){
+  renderRecovery(plan);
   $("#todayAdvice").textContent=plan.action;
   $("#planSummary").textContent=`建議每週 ${plan.target} 天`;
   $("#planRecommendation").textContent=`建議每週 ${plan.target} 天，每次約 ${plan.minutes} 分鐘`;
@@ -890,6 +1004,13 @@ function renderPlan(plan){
   $("#planSchedule").textContent=`目前目標每週 ${Number(S.weekGoal)||3} 天。${plan.schedule}`;
   $("#usePlan").hidden=plan.target===Number(S.weekGoal);
   $("#usePlan").textContent=`目標改為每週 ${plan.target} 天`;
+  if(plan.recovery.pause){
+    $("#planSummary").textContent="今天優先恢復";
+    $("#planRecommendation").textContent=plan.action;
+    $("#planReason").textContent=plan.recovery.steps;
+    $("#planSchedule").textContent=plan.recovery.urgent?"":plan.schedule;
+    $("#usePlan").hidden=true;
+  }
 }
 $("#planDetails").onclick=()=>{ go("hist"); $("#planHeading").scrollIntoView({behavior:"smooth"}); };
 $("#saveGoalKg").onclick=()=>{
@@ -1095,6 +1216,8 @@ function renderHero(animFrom){
 }
 let adviceDate="";
 function renderHome(){
+  if(S.moodDate && S.moodDate!==todayKey()) S.mood="ok";
+  S.moodDate=todayKey();
   const now=new Date(), wd=now.getDay(), done=doneDays();
   const plan=trainingAdvice(now,done);
   adviceDate=dkey(now);
@@ -1162,6 +1285,8 @@ function pickRec(exclude,plan){
   return options[Math.floor(Math.random()*options.length)];
 }
 function renderRec(force,plan=trainingAdvice(new Date(),doneDays())){
+  $("#reroll").style.display=plan.recovery.pause?"none":"";
+  if(plan.recovery.pause){ $("#recCard").textContent=plan.action; return; }
   const key=[todayKey(),plan.easy,plan.minutes,S.mood].join("|");
   if(key!==recKey){ recId=null; recKey=key; }
   let v = (!force && recId) ? S.videos.find(x=>x.id===recId && isWorkoutVideo(x)) : null;
@@ -1703,7 +1828,7 @@ $("#cpCancel").onclick=()=>$("#classPick").classList.remove("on");
 $("#chgCls").onclick=()=>openClassPick("change");
 
 /* ---------- 心情 / 換一部 ---------- */
-document.querySelectorAll("#moodSeg button").forEach(b=>b.onclick=()=>{ S.mood=b.dataset.m; save(); recId=null; renderHome(); });
+document.querySelectorAll("#moodSeg button").forEach(b=>b.onclick=()=>{ S.mood=b.dataset.m; S.moodDate=todayKey(); save(); recId=null; renderHome(); });
 $("#reroll").onclick=()=>renderRec(true);
 
 /* ---------- 新增 ---------- */
@@ -1863,7 +1988,7 @@ setTimeout(syncNewVideos, 2600);
 })();
 
 /* ---------- PWA ---------- */
-const APP_VERSION = "2026.12.29-3";
+const APP_VERSION = "2026.12.29-4";
 if("serviceWorker" in navigator && location.protocol==="https:"){
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg=>{
     // 每次回到 App 都檢查有沒有新版
