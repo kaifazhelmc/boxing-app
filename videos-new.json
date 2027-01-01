@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 09:57",
+ "updated": "2027-01-01 10:10",
  "videos": [
   {
    "id": "A4KR8KBr_6c",
@@ -13,6 +13,32 @@
    "published": "2026-12-27",
    "added": "2026-12-31",
    "sec": 9984
+  },
+  {
+   "id": "YH-XwlExrOc",
+   "title": "[Roy的每日健身拳擊]北斗拳擊2026/12/26",
+   "orig": "[Roy的每日健身拳擊]北斗拳擊2026/12/26",
+   "type": "daily",
+   "int": "normal",
+   "min": 33,
+   "src": "game",
+   "channel": "TheRoy",
+   "published": "2026-12-27",
+   "added": "2027-01-01",
+   "sec": 1982
+  },
+  {
+   "id": "qqxmks3NHLI",
+   "title": "健身拳擊3 每日遊玩 第 243 回",
+   "orig": "「フィットボクシング3 -Your パーソナルトレーナー-」をプレイします!第243回 / \"피트니스 복싱 3 -Your 퍼스널 트레이너-\"를 플레이합니다! 제243회",
+   "type": "daily",
+   "int": "normal",
+   "min": 99,
+   "src": "game",
+   "channel": "HOHAHIHO AKITAR",
+   "published": "2026-12-24",
+   "added": "2027-01-01",
+   "sec": 5938
   },
   {
    "id": "ASk2qFmW9ZU",
